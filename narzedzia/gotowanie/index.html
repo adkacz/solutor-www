@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Kuchenny asystent — Solutor</title>
+<meta name="description" content="Ile wody i soli na kaszę, ryż, soczewicę i makaron, ile gotować i ile zostawić pod przykryciem — z minutnikiem dwuetapowym. Działa w przeglądarce, bez kont.">
+<link rel="stylesheet" href="../wspolne.css">
+<link rel="stylesheet" href="gotowanie.css?v=1">
+</head>
+<body>
+
+<main class="karta">
+  <nav class="okruszki" aria-label="Ścieżka"><a href="../../">Solutor.pl</a> › <a href="../">Narzędzia</a></nav>
+  <h1>Kuchenny asystent</h1>
+  <p class="podtytul">Ile wody i&nbsp;soli na kaszę, ryż, soczewicę i&nbsp;makaron, ile gotować i&nbsp;ile zostawić pod przykryciem. Minutnik prowadzi przez oba etapy.</p>
+  <noscript><p class="podpowiedz">To narzędzie działa w&nbsp;Twojej przeglądarce i&nbsp;wymaga włączonego JavaScriptu.</p></noscript>
+
+  <div id="kategorie" class="kategorie" role="group" aria-label="Rodzaj"></div>
+  <div id="produkty" class="produkty" role="group" aria-label="Produkt"></div>
+
+  <section class="ramka ramka-biala" aria-labelledby="nazwa">
+    <div class="naglowek-produktu">
+      <div>
+        <div id="kategoria" class="nad-nazwa"></div>
+        <h2 id="nazwa"></h2>
+      </div>
+      <label class="waga-pole">
+        <span class="tylko-czytnik">Waga suchego produktu w gramach</span>
+        <input type="number" id="waga" min="10" max="2000" step="5" inputmode="numeric">
+        <span aria-hidden="true">g</span>
+      </label>
+    </div>
+    <input type="range" id="suwak" min="20" max="500" step="5" aria-label="Waga suchego produktu">
+    <div class="szybkie" role="group" aria-label="Szybki wybór wagi">
+      <button type="button" class="przycisk maly" data-waga="50">50 g</button>
+      <button type="button" class="przycisk maly" data-waga="100">100 g</button>
+      <button type="button" class="przycisk maly" data-waga="150">150 g</button>
+      <button type="button" class="przycisk maly" data-waga="200">200 g</button>
+    </div>
+    <p class="drobny">Waga suchego produktu, przed gotowaniem.</p>
+
+    <div class="kafle">
+      <div class="kafel woda"><span class="kafel-etykieta">Woda</span><b id="woda"></b><span id="woda-pod" class="kafel-pod"></span></div>
+      <div class="kafel sol"><span class="kafel-etykieta">Sól</span><b id="sol"></b><span id="sol-pod" class="kafel-pod"></span></div>
+      <div class="kafel czas"><span class="kafel-etykieta">Czas</span><b id="czas"></b><span id="czas-pod" class="kafel-pod"></span></div>
+    </div>
+    <p id="wskazowki" class="wskazowki"></p>
+  </section>
+
+  <section class="ramka minutnik" aria-labelledby="minutnik-tytul">
+    <div class="minutnik-gora">
+      <h2 id="minutnik-tytul">Minutnik</h2>
+      <span id="etap" class="etap"></span>
+    </div>
+    <div id="alarm" class="alarm" hidden role="alert">
+      <p id="alarm-tekst"></p>
+      <button type="button" id="alarm-dalej" class="przycisk glowny"></button>
+      <button type="button" id="alarm-ok" class="przycisk">OK</button>
+    </div>
+    <div class="tarcza">
+      <button type="button" id="minus" class="przycisk maly" aria-label="Odejmij minutę">−1 min</button>
+      <div id="zegar" class="zegar" role="timer" aria-live="off">00:00</div>
+      <button type="button" id="plus" class="przycisk maly" aria-label="Dodaj minutę">+1 min</button>
+    </div>
+    <div class="akcje">
+      <button type="button" id="start" class="przycisk glowny">Start</button>
+      <button type="button" id="od-nowa" class="przycisk">Od nowa</button>
+    </div>
+    <button type="button" id="pomin" class="przycisk maly pomin">Od razu do odstawienia pod przykryciem</button>
+    <p id="ekran" class="drobny"></p>
+  </section>
+
+  <p class="drobny">Proporcje i&nbsp;czasy są orientacyjne: zależą od producenta, garnka i&nbsp;kuchenki. Przy makaronie czas z&nbsp;opakowania jest ważniejszy niż tutaj — popraw go przyciskami ±1&nbsp;min.</p>
+  <footer class="stopka-narzedzia">Działa w&nbsp;Twojej przeglądarce: bez kont i&nbsp;ciasteczek, nic nie jest wysyłane. Przeglądarka pamięta tylko ostatni wybór i&nbsp;stan minutnika. Kod: <a href="https://github.com/adkacz/solutor-www/tree/main/narzedzia/gotowanie">GitHub</a>.</footer>
+</main>
+
+<script src="gotowanie.js?v=1"></script>
+</body>
+</html>

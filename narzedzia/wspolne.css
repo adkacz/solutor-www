@@ -123,6 +123,10 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--ok); fle
 }
 .spis-ikona .akcent { color: var(--ember); stroke: currentColor; }
 .spis a:hover .spis-ikona { background: var(--panel); }
+.spis-sekcja { margin: 26px 0 10px; font-family: var(--font-mono); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--steel); }
+.podtytul + .spis-sekcja { margin-top: 18px; }
+.spis-opis { margin: -4px 0 12px; font-size: 15px; color: var(--steel); }
+.spis-opis a { color: var(--ember); }
 
 /* Stopka narzędzia */
 .stopka-narzedzia {

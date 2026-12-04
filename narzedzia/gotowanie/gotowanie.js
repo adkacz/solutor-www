@@ -166,8 +166,8 @@
       u.kcal + ' kcal, białko ' + przecinek(u.b) + ' g, tłuszcz ' + przecinek(u.t) + ' g, węglowodany ' + przecinek(u.w) + ' g' +
       (u.bl === null ? ', błonnik — brak danych' : ', błonnik ' + przecinek(u.bl) + ' g') + '. ' + (p.uwagaUsda ? p.uwagaUsda + ' ' : '');
     var a = document.createElement('a');
-    a.href = 'https://fdc.nal.usda.gov/food-details/' + p.usda + '/nutrients';
-    a.textContent = 'Wpis ' + p.usda + ' w bazie USDA';
+    a.href = 'https://fdc.nal.usda.gov/food-search?type=SR%20Legacy&query=' + encodeURIComponent(u.opis);
+    a.textContent = 'Znajdź wpis w bazie USDA (FDC ' + p.usda + ')';
     z.appendChild(a);
 
     var e = wynikEnergii(), ud = $('odz-udzial');

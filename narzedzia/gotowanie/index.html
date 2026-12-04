@@ -6,16 +6,16 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Kuchenny asystent — Solutor</title>
-<meta name="description" content="Ile wody i soli na kaszę, ryż, soczewicę i makaron, ile gotować i ile zostawić pod przykryciem — z minutnikiem dwuetapowym. Działa w przeglądarce, bez kont.">
+<meta name="description" content="Ile wody i soli na kaszę, ryż, soczewicę i makaron, ile gotować i ile zostawić pod przykryciem — z minutnikiem dwuetapowym, wartościami odżywczymi porcji i szacunkiem dziennej energii. Działa w przeglądarce, bez kont.">
 <link rel="stylesheet" href="../wspolne.css">
-<link rel="stylesheet" href="gotowanie.css?v=1">
+<link rel="stylesheet" href="gotowanie.css?v=2">
 </head>
 <body>
 
 <main class="karta">
   <nav class="okruszki" aria-label="Ścieżka"><a href="../../">Solutor.pl</a> › <a href="../">Narzędzia</a></nav>
   <h1>Kuchenny asystent</h1>
-  <p class="podtytul">Ile wody i&nbsp;soli na kaszę, ryż, soczewicę i&nbsp;makaron, ile gotować i&nbsp;ile zostawić pod przykryciem. Minutnik prowadzi przez oba etapy.</p>
+  <p class="podtytul">Ile wody i&nbsp;soli na kaszę, ryż, soczewicę i&nbsp;makaron, ile gotować i&nbsp;ile zostawić pod przykryciem. Minutnik prowadzi przez oba etapy, a&nbsp;pod nim są wartości odżywcze porcji.</p>
   <noscript><p class="podpowiedz">To narzędzie działa w&nbsp;Twojej przeglądarce i&nbsp;wymaga włączonego JavaScriptu.</p></noscript>
 
   <div id="kategorie" class="kategorie" role="group" aria-label="Rodzaj"></div>
@@ -73,10 +73,65 @@
     <p id="ekran" class="drobny"></p>
   </section>
 
+  <section class="ramka ramka-biala" aria-labelledby="odzywcze-tytul">
+    <div class="minutnik-gora">
+      <h2 id="odzywcze-tytul">Wartości odżywcze</h2>
+      <label class="porcje-pole">Na ile porcji
+        <input type="number" id="porcje" min="1" max="12" step="1" inputmode="numeric" value="1">
+      </label>
+    </div>
+    <p id="odz-co" class="drobny"></p>
+    <div class="kafle kafle-odz">
+      <div class="kafel"><span class="kafel-etykieta">Energia</span><b id="odz-kcal"></b></div>
+      <div class="kafel"><span class="kafel-etykieta">Białko</span><b id="odz-bialko"></b></div>
+      <div class="kafel"><span class="kafel-etykieta">Tłuszcz</span><b id="odz-tluszcz"></b></div>
+      <div class="kafel"><span class="kafel-etykieta">Węglowodany</span><b id="odz-wegle"></b><span class="kafel-pod">ogółem, z błonnikiem</span></div>
+      <div class="kafel"><span class="kafel-etykieta">Błonnik</span><b id="odz-blonnik"></b></div>
+    </div>
+    <p id="odz-udzial" class="wskazowki" hidden></p>
+    <p id="odz-zrodlo" class="drobny"></p>
+    <p class="drobny">Liczby dotyczą suchego produktu, który wsypujesz do garnka (woda nie dodaje energii). Węglowodany podajemy tak jak USDA: razem z&nbsp;błonnikiem (na polskich etykietach błonnik jest osobno). Etykieta konkretnego produktu może podawać nieco inne liczby.</p>
+  </section>
+
+  <section class="ramka" aria-labelledby="energia-tytul">
+    <h2 id="energia-tytul">Szacunek dziennej energii</h2>
+    <p class="drobny bez-odstepu">Wzór Mifflina-St Jeora i&nbsp;współczynniki aktywności z&nbsp;raportu FAO/WHO/UNU. Kalkulator niczego nie zaleca: nie podaje celu, deficytu ani podziału na białko, tłuszcze i&nbsp;węglowodany.</p>
+    <fieldset class="plec">
+      <legend>Płeć (wzór ma osobną wersję dla kobiet i&nbsp;mężczyzn)</legend>
+      <label class="pole-wyboru"><input type="radio" name="plec" value="k"> kobieta</label>
+      <label class="pole-wyboru"><input type="radio" name="plec" value="m"> mężczyzna</label>
+    </fieldset>
+    <div class="pola">
+      <label class="pole">Wiek (lata)<input type="number" id="en-wiek" min="19" max="78" step="1" inputmode="numeric"></label>
+      <label class="pole">Wzrost (cm)<input type="number" id="en-wzrost" min="100" max="250" step="1" inputmode="numeric"></label>
+      <label class="pole">Masa ciała (kg)<input type="number" id="en-masa" min="30" max="300" step="0.1" inputmode="decimal"></label>
+    </div>
+    <label class="pole tryb">Tryb życia
+      <select id="en-tryb">
+        <option value="">— wybierz —</option>
+        <option value="1">Siedzący lub mało aktywny (PAL 1,40–1,69)</option>
+        <option value="2">Aktywny lub umiarkowanie aktywny (PAL 1,70–1,99)</option>
+        <option value="3">Bardzo aktywny (PAL 2,00–2,40)</option>
+      </select>
+    </label>
+    <div id="en-wynik" class="en-wynik" aria-live="polite"></div>
+    <label class="pole-wyboru pamietaj"><input type="checkbox" id="en-pamietaj"> Zapamiętaj te dane w&nbsp;tej przeglądarce</label>
+    <details class="en-zrodla">
+      <summary>Skąd te liczby i&nbsp;czego wzór nie obejmuje</summary>
+      <ul>
+        <li><b>Spoczynkowa przemiana materii</b> = 10 × masa (kg) + 6,25 × wzrost (cm) − 5 × wiek (lata) + 5 u&nbsp;mężczyzn albo − 161 u&nbsp;kobiet. Wzór wyprowadzono z&nbsp;pomiarów 498 zdrowych osób w&nbsp;wieku 19–78 lat, o&nbsp;prawidłowej masie ciała i&nbsp;otyłych (Mifflin i&nbsp;in., <i>American Journal of Clinical Nutrition</i>, 1990). Poza tym wiekiem kalkulator nie liczy.</li>
+        <li><b>Dzienne zapotrzebowanie</b> = przemiana spoczynkowa × współczynnik aktywności (PAL). Zakresy PAL dla trzech trybów życia pochodzą z&nbsp;tabeli 5.3 raportu FAO/WHO/UNU <i>Human energy requirements</i> (2004), rozdział o&nbsp;dorosłych. Według raportu wartości powyżej 2,40 trudno utrzymać przez dłuższy czas.</li>
+        <li><b>Dokładność.</b> W&nbsp;przeglądzie badań (Frankenfield i&nbsp;in., <i>Journal of the American Dietetic Association</i>, 2005) ten wzór najczęściej z&nbsp;czterech porównanych trafiał w&nbsp;10% od pomiaru, ale autorzy opisują istotne błędy u&nbsp;pojedynczych osób. Dokładną wartość daje tylko pomiar (kalorymetria pośrednia).</li>
+        <li><b>Czego nie ma.</b> Ciąża i&nbsp;karmienie piersią mają w&nbsp;raporcie FAO/WHO/UNU osobne, dodatkowe zapotrzebowanie, którego ten kalkulator nie liczy.</li>
+      </ul>
+      <p class="drobny">Źródła: <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/">Mifflin i&nbsp;in. 1990</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/15883556/">Frankenfield i&nbsp;in. 2005</a> · <a href="https://www.fao.org/4/y5686e/y5686e07.htm">FAO/WHO/UNU 2004, rozdział 5</a></p>
+    </details>
+  </section>
+
   <p class="drobny">Proporcje i&nbsp;czasy są orientacyjne: zależą od producenta, garnka i&nbsp;kuchenki. Przy makaronie czas z&nbsp;opakowania jest ważniejszy niż tutaj — popraw go przyciskami ±1&nbsp;min.</p>
-  <footer class="stopka-narzedzia">Działa w&nbsp;Twojej przeglądarce: bez kont i&nbsp;ciasteczek, nic nie jest wysyłane. Przeglądarka pamięta tylko ostatni wybór i&nbsp;stan minutnika. Kod: <a href="https://github.com/adkacz/solutor-www/tree/main/narzedzia/gotowanie">GitHub</a>.</footer>
+  <footer class="stopka-narzedzia">Działa w&nbsp;Twojej przeglądarce: bez kont i&nbsp;ciasteczek, nic nie jest wysyłane. Przeglądarka pamięta tylko ostatni wybór i&nbsp;stan minutnika, a&nbsp;dane do szacunku energii — wyłącznie wtedy, gdy zaznaczysz „Zapamiętaj”. Kod: <a href="https://github.com/adkacz/solutor-www/tree/main/narzedzia/gotowanie">GitHub</a>.</footer>
 </main>
 
-<script src="gotowanie.js?v=1"></script>
+<script src="gotowanie.js?v=2"></script>
 </body>
 </html>

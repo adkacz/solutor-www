@@ -54,8 +54,38 @@ input[type="range"] { width: 100%; accent-color: var(--ok); margin: 4px 0 8px; m
 .alarm .przycisk { flex: 1 1 140px; }
 .alarm .przycisk.glowny { background: #fff; color: var(--ember); border-color: #fff; }
 
+/* Wartości odżywcze */
+.bez-odstepu { margin-top: 0; }
+.porcje-pole { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.porcje-pole input { width: 76px; text-align: right; font-weight: 700; }
+.kafle-odz { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.kafle-odz .kafel { padding: 10px; }
+.kafle-odz .kafel b { font-size: clamp(17px, 4.4vw, 21px); }
+.kafle-odz .kafel:first-child { background: var(--ok-soft); border-color: #BFDCCB; }
+
+/* Szacunek dziennej energii */
+.plec { border: 0; padding: 0; margin: 12px 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.plec legend { padding: 0; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.plec .pole-wyboru { font-size: 16px; min-height: 32px; }
+.plec input[type="radio"] { width: 18px; height: 18px; accent-color: var(--ok); margin: 0; }
+.tryb { margin-top: 12px; }
+.en-wynik { margin: 14px 0 4px; }
+.en-wynik:empty { display: none; }
+.en-wynik .liczby { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.en-wynik .kafel b { font-size: clamp(19px, 4.8vw, 24px); }
+.en-wynik .brak { margin: 0; font-size: 14px; color: var(--steel); }
+.pamietaj { margin-top: 10px; }
+.en-zrodla { margin-top: 12px; font-size: 14px; }
+.en-zrodla summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+.en-zrodla ul { padding-left: 20px; margin: 8px 0; }
+.en-zrodla li { margin-bottom: 6px; }
+.en-zrodla a, #odz-zrodlo a { color: var(--ember); }
+
 @media (max-width: 560px) {
   .kafle { grid-template-columns: 1fr 1fr; }
+  .kafle-odz { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kafle-odz .kafel:first-child { grid-column: 1 / -1; }
+  .en-wynik .liczby { grid-template-columns: 1fr; }
   .kafel.czas { grid-column: 1 / -1; }
   .naglowek-produktu { flex-wrap: wrap; }
 }

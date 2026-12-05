@@ -6,7 +6,8 @@
      solutor.gotowanie.dziennik.v1  wpisy z ostatnich 30 dni (każdy z kopią wartości z chwili zapisu),
      solutor.gotowanie.etykiety.v1  wartości przepisane z etykiety — zastępują USDA dla danego produktu,
      solutor.gotowanie.wlasne.v1    produkty dodane z etykiety,
-     solutor.gotowanie.cele.v1      cele wpisane przez użytkownika.
+     solutor.gotowanie.cele.v1      cele wpisane przez użytkownika,
+     solutor.gotowanie.miary.v1     zważona waga jednej sztuki (jajko, jabłko…) i ilość z ostatniego wpisu każdego produktu.
    Wartości odżywcze: USDA FoodData Central (SR Legacy, domena publiczna), liczby przepisane bez zmian, na 100 g.
    USDA podaje węglowodany razem z błonnikiem, polska etykieta bez — narzędzie wszędzie pokazuje i sumuje
    węglowodany bez błonnika (USDA: ogółem minus błonnik), żeby dane z USDA i z etykiet dało się dodawać.
@@ -22,6 +23,7 @@
   var KLUCZ_ETYKIETY = 'solutor.gotowanie.etykiety.v1';
   var KLUCZ_WLASNE = 'solutor.gotowanie.wlasne.v1';
   var KLUCZ_CELE = 'solutor.gotowanie.cele.v1';
+  var KLUCZ_MIARY = 'solutor.gotowanie.miary.v1';
   var DNI_PAMIECI = 30;
   var G_SOLI_NA_LYZECZKE = 6;          // płaska łyżeczka soli ≈ 6 g
   var ALARM_CO_MS = 4000, ALARM_ILE = 15;
@@ -161,6 +163,13 @@
     { id: 'maslo_orzechowe', kat: 'Tłuszcze i orzechy', nazwa: 'Masło orzechowe (gładkie, bez soli)', usda: 172470 }
   ];
   var KATEGORIE_INNE = ['Nabiał i jajka', 'Mięso i ryby', 'Strączki i tofu', 'Warzywa', 'Owoce', 'Pieczywo i płatki', 'Tłuszcze i orzechy'];
+  // Produkty liczone na sztuki: co zważyć za pierwszym razem (waga tej części, której dotyczą liczby USDA).
+  var SZTUKI = {
+    jajko: 'jedno jajko bez skorupki', jablko: 'jedno jabłko bez ogryzka', banan: 'jednego banana bez skórki',
+    pomarancza: 'jedną pomarańczę bez skórki', pomidor: 'jednego pomidora', ogorek: 'jednego ogórka',
+    marchew: 'jedną marchew', cebula: 'jedną cebulę bez łupiny', papryka: 'jedną paprykę bez gniazda nasiennego',
+    ziemniaki: 'jednego ziemniaka', chleb_zytni: 'jedną kromkę', chleb_pelnoziarnisty: 'jedną kromkę'
+  };
 
   function $(id) { return document.getElementById(id); }
   function produkt(id) { return PRODUKTY.filter(function (p) { return p.id === id; })[0] || PRODUKTY[0]; }
@@ -183,6 +192,9 @@
   var wlasne = [];     // [{ id, n: nazwa, v: [kcal, b, t, w, bl] }]
   var dziennik = {};   // 'RRRR-MM-DD' › [{ id, n, g, h, z: 'u'|'e'|'w', v, wOg }]
   var cele = {};       // { tryb: 'kcal'|'proc', kcal, proc, b, t, w, bl } — teksty z pól, sprawdzane przy liczeniu
+  var miary = { sztuki: {}, ostatnie: {} };   // sztuki: id › waga jednej sztuki; ostatnie: id › { g, s } z ostatniego wpisu
+  function dobraWaga(g) { return typeof g === 'number' && isFinite(g) && g > 0 && g <= 5000; }
+  function dobraLiczbaSztuk(s) { return s === undefined || (typeof s === 'number' && s % 1 === 0 && s >= 1 && s <= 20); }
 
   function wczytaj() {
     var z = czytaj(KLUCZ);
@@ -206,7 +218,7 @@
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dzien) || !Array.isArray(d[dzien])) return;
       var wpisy = d[dzien].filter(function (x) {
         return x && typeof x.n === 'string' && x.n.length <= 60 && typeof x.g === 'number' && x.g > 0 && x.g <= 5000 &&
-          typeof x.h === 'string' && /^(\d{2}:\d{2})?$/.test(x.h) && 'uew'.indexOf(x.z) >= 0 && x.z.length === 1 && dobreWartosci(x.v);
+          typeof x.h === 'string' && /^(\d{2}:\d{2})?$/.test(x.h) && 'uew'.indexOf(x.z) >= 0 && x.z.length === 1 && dobreWartosci(x.v) && dobraLiczbaSztuk(x.s);
       });
       if (wpisy.length) dziennik[dzien] = wpisy;
     });
@@ -216,7 +228,18 @@
       if (typeof c[k] === 'string' && c[k].length <= 8) cele[k] = c[k];
     });
     if (cele.tryb !== 'proc') cele.tryb = 'kcal';
+    var m = czytaj(KLUCZ_MIARY);
+    if (m && typeof m === 'object') {
+      if (m.sztuki && typeof m.sztuki === 'object') Object.keys(m.sztuki).forEach(function (id) {
+        if (SZTUKI[id] && dobraWaga(m.sztuki[id]) && m.sztuki[id] <= 2000) miary.sztuki[id] = m.sztuki[id];
+      });
+      if (m.ostatnie && typeof m.ostatnie === 'object') Object.keys(m.ostatnie).forEach(function (id) {
+        var o = m.ostatnie[id];
+        if (o && dobraWaga(o.g) && dobraLiczbaSztuk(o.s) && /^[a-z0-9_]{1,30}$/.test(id)) miary.ostatnie[id] = o.s ? { g: o.g, s: o.s } : { g: o.g };
+      });
+    }
   }
+  function zapiszMiary() { pisz(KLUCZ_MIARY, miary); }
   function zapisz() {
     pisz(KLUCZ, { kat: stan.kat, prod: stan.prod, waga: stan.waga, porcje: stan.porcje, zakl: stan.zakl, dzProd: stan.dzProd, mt: mt });
   }
@@ -455,10 +478,11 @@
   var ogladany = null;   // klucz oglądanego dnia; null = dziś (także po północy)
   function dzien() { var d = ogladany || dzis(); return d < najstarszy() ? najstarszy() : d; }
 
-  function dodajDoDziennika(klucz, id, g) {
+  function dodajDoDziennika(klucz, id, g, s) {
     var z = zywnosc(id), w = wartosci(id), teraz = new Date();
     var wpis = { id: id, n: z.nazwa.slice(0, 60), g: g, h: klucz === dzis() ? String(teraz.getHours()).padStart(2, '0') + ':' + String(teraz.getMinutes()).padStart(2, '0') : '',
       z: w.z, v: w.v.slice(), wOg: w.wOg };
+    if (s) wpis.s = s;   // liczba sztuk, tylko do opisu wpisu — liczy się waga
     (dziennik[klucz] = dziennik[klucz] || []).push(wpis);
     zapiszDziennik();
     return wpis;
@@ -532,7 +556,7 @@
       var n = document.createElement('span'); n.className = 'dz-nazwa'; n.textContent = x.n;
       var m = document.createElement('small');
       var f = x.g / 100;
-      m.textContent = gramy(x.g) + ' · B ' + gramy(x.v[1] * f) + ' · T ' + gramy(x.v[2] * f) + ' · W ' + gramy(x.v[3] * f) +
+      m.textContent = (x.s ? x.s + ' szt. · ' : '') + gramy(x.g) + ' · B ' + gramy(x.v[1] * f) + ' · T ' + gramy(x.v[2] * f) + ' · W ' + gramy(x.v[3] * f) +
         ' · ' + { u: 'USDA', e: 'Twoja etykieta', w: 'Twój produkt' }[x.z];
       o.appendChild(n); o.appendChild(m);
       var b = document.createElement('b'); b.textContent = Math.round(x.v[0] * f) + ' kcal';
@@ -562,7 +586,7 @@
     });
     if (!zywnosc(stan.dzProd)) stan.dzProd = PRODUKTY[0].id;
     s.value = stan.dzProd;
-    rysujInfo();
+    rysujSztuki(); rysujInfo();
   }
   function gramyDziennika() {
     var n = Number(($('dz-gramy').value || '').replace(',', '.'));
@@ -574,6 +598,50 @@
     if (g) el.insertBefore(document.createTextNode('Dla ' + gramy(g) + ': ' + Math.round(w.v[0] * g / 100) + ' kcal. '), el.firstChild);
     $('dz-etykieta').textContent = z.wlasny ? 'Zmień mój produkt' : w.z === 'e' ? 'Moja etykieta (zmień)' : 'Moja etykieta';
     $('dz-usun-produkt').hidden = !z.wlasny;
+  }
+
+  /* ---------- Sztuki i ilość z ostatniego wpisu ---------- */
+  // Najpierw zachęta do zważenia jednej sztuki; potem przyciski „1 szt.”, „2 szt.”… z tą wagą.
+  var wybraneSztuki = null;   // liczba sztuk ustawiona przyciskiem; ręczna zmiana gramów ją kasuje
+  function rysujSztuki() {
+    var id = stan.dzProd, opis = SZTUKI[id], w = miary.sztuki[id], pole = $('dz-sztuki');
+    pole.textContent = '';
+    pole.hidden = !(opis && w);
+    $('dz-zacheta').hidden = !(opis && !w);
+    if (!opis) return;
+    if (!w) { $('dz-zacheta-tekst').textContent = 'Zważ ' + opis + ' i wpisz wagę. To raz — potem wystarczy wybrać liczbę sztuk, a liczyć się będzie Twoja waga, nie tabelka.'; return; }
+    [1, 2, 3, 4].forEach(function (n) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'przycisk maly'; b.dataset.sztuki = String(n);
+      b.textContent = n + ' szt. · ' + gramy(Math.round(n * w * 10) / 10);
+      b.setAttribute('aria-pressed', String(wybraneSztuki === n));
+      pole.appendChild(b);
+    });
+    var p = document.createElement('button');
+    p.type = 'button'; p.className = 'przycisk maly dz-zwaz'; p.dataset.zwaz = '1';
+    p.textContent = 'Zważ jeszcze raz (teraz 1 szt. = ' + gramy(w) + ')';
+    pole.appendChild(p);
+  }
+  function ustawSztuki(n) {
+    wybraneSztuki = n;
+    $('dz-gramy').value = przecinek(Math.round(n * miary.sztuki[stan.dzProd] * 10) / 10);
+    rysujSztuki(); rysujInfo();
+  }
+  // Po wyborze produktu: ilość z ostatniego wpisu jako domyślna.
+  function podpowiedzIlosc() {
+    var o = miary.ostatnie[stan.dzProd], el = $('dz-ostatnio');
+    wybraneSztuki = o && o.s && miary.sztuki[stan.dzProd] ? o.s : null;
+    $('dz-gramy').value = o ? przecinek(o.g) : '';
+    el.textContent = o ? 'Wpisane jak ostatnio: ' + (o.s ? o.s + ' szt., ' : '') + gramy(o.g) + '.' : '';
+    el.hidden = !o;
+    $('dz-zapamietaj-szt').checked = true;
+    rysujSztuki(); rysujInfo();
+  }
+  function wybierzProduktDziennika(id) {
+    stan.dzProd = id; zapisz();
+    $('dz-produkt').value = id;
+    $('dz-komunikat').textContent = '';
+    podpowiedzIlosc();
   }
 
   /* ---------- Wyszukiwanie produktu ---------- */
@@ -621,11 +689,8 @@
     }
   }
   function wybierzZWyszukiwania(id) {
-    stan.dzProd = id; zapisz();
-    $('dz-produkt').value = id;
     $('dz-szukaj').value = ''; rysujWyniki();
-    $('dz-komunikat').textContent = '';
-    rysujInfo();
+    wybierzProduktDziennika(id);
     $('dz-gramy').focus();
   }
 
@@ -677,7 +742,9 @@
       pisz(KLUCZ_WLASNE, wlasne);
       stan.dzProd = id; zapisz();
     }
+    var nowy = okno.tryb === 'nowy';
     zamknijOkno(); poZmianieProduktow();
+    if (nowy) podpowiedzIlosc();
   }
   function poZmianieProduktow() { rysujWyborDziennika(); rysujOdzywcze(); }
 
@@ -866,15 +933,31 @@
   /* ---------- Zdarzenia: dziennik ---------- */
   $('dz-wstecz').addEventListener('click', function () { ogladany = przesun(dzien(), -1); rysujDziennik(); });
   $('dz-dalej').addEventListener('click', function () { var n = przesun(dzien(), 1); ogladany = n >= dzis() ? null : n; rysujDziennik(); });
-  $('dz-produkt').addEventListener('change', function () { stan.dzProd = this.value; zapisz(); $('dz-komunikat').textContent = ''; rysujInfo(); });
-  $('dz-gramy').addEventListener('input', rysujInfo);
+  $('dz-produkt').addEventListener('change', function () { wybierzProduktDziennika(this.value); });
+  $('dz-gramy').addEventListener('input', function () { wybraneSztuki = null; rysujSztuki(); rysujInfo(); });
+  $('dz-sztuki').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-sztuki]');
+    if (b) { ustawSztuki(Number(b.dataset.sztuki)); return; }
+    if (e.target.closest('[data-zwaz]')) {
+      delete miary.sztuki[stan.dzProd]; zapiszMiary();
+      wybraneSztuki = null; $('dz-gramy').value = ''; $('dz-zapamietaj-szt').checked = true;
+      rysujSztuki(); rysujInfo(); $('dz-gramy').focus();
+    }
+  });
   function dodajZFormularza() {
     var g = gramyDziennika(), k = $('dz-komunikat');
     k.classList.remove('blad');
     if (!g) { k.classList.add('blad'); k.textContent = 'Wpisz, ile gramów (1–5000).'; $('dz-gramy').focus(); return; }
-    var w = dodajDoDziennika(dzien(), stan.dzProd, g);
-    k.textContent = 'Dodano: ' + w.n + ', ' + gramy(g) + ', ' + Math.round(w.v[0] * g / 100) + ' kcal.';
-    $('dz-gramy').value = ''; rysujInfo(); rysujDziennik();
+    var id = stan.dzProd, s = null, nowaSztuka = false;
+    if (SZTUKI[id] && !miary.sztuki[id]) {
+      if ($('dz-zapamietaj-szt').checked && g <= 2000) { miary.sztuki[id] = g; s = 1; nowaSztuka = true; }
+    } else if (wybraneSztuki && miary.sztuki[id] && Math.abs(wybraneSztuki * miary.sztuki[id] - g) < 0.06) s = wybraneSztuki;
+    miary.ostatnie[id] = s ? { g: g, s: s } : { g: g };
+    zapiszMiary();
+    var w = dodajDoDziennika(dzien(), id, g, s);
+    k.textContent = 'Dodano: ' + w.n + ', ' + (s ? s + ' szt., ' : '') + gramy(g) + ', ' + Math.round(w.v[0] * g / 100) + ' kcal.' +
+      (nowaSztuka ? ' Zapamiętana waga jednej sztuki: ' + gramy(g) + '.' : '');
+    podpowiedzIlosc(); rysujDziennik();
   }
   $('dz-dodaj').addEventListener('click', dodajZFormularza);
   $('dz-gramy').addEventListener('keydown', function (e) { if (e.key === 'Enter') dodajZFormularza(); });
@@ -901,17 +984,18 @@
   dwaRazy($('dz-usun-produkt'), 'Na pewno? Kliknij jeszcze raz', function () {
     wlasne = wlasne.filter(function (x) { return x.id !== stan.dzProd; });
     pisz(KLUCZ_WLASNE, wlasne);
+    delete miary.ostatnie[stan.dzProd]; zapiszMiary();
     stan.dzProd = PRODUKTY[0].id; zapisz();
+    poZmianieProduktow(); podpowiedzIlosc();
     $('dz-komunikat').textContent = 'Produkt usunięty z listy. Zapisane wpisy zostały.';
-    poZmianieProduktow();
   });
   dwaRazy($('usun-wszystko'), 'Na pewno? Kliknij jeszcze raz', function () {
-    [KLUCZ_DZIENNIK, KLUCZ_ETYKIETY, KLUCZ_WLASNE, KLUCZ_CELE].forEach(usun);
-    dziennik = {}; etykiety = {}; wlasne = []; cele = { tryb: 'kcal' };
+    [KLUCZ_DZIENNIK, KLUCZ_ETYKIETY, KLUCZ_WLASNE, KLUCZ_CELE, KLUCZ_MIARY].forEach(usun);
+    dziennik = {}; etykiety = {}; wlasne = []; cele = { tryb: 'kcal' }; miary = { sztuki: {}, ostatnie: {} };
     Object.keys(POLA_CELOW).forEach(function (k) { $(POLA_CELOW[k]).value = ''; });
     stan.dzProd = PRODUKTY[0].id; zapisz();
     $('usun-komunikat').textContent = 'Usunięto. Dane do szacunku energii usuwa odznaczenie „Zapamiętaj”.';
-    poZmianieProduktow(); rysujCele();
+    poZmianieProduktow(); podpowiedzIlosc(); rysujCele();
   });
 
   /* ---------- Zdarzenia: okno etykiety ---------- */
@@ -972,7 +1056,7 @@
   $('ekran').textContent = 'wakeLock' in navigator
     ? 'Gdy minutnik działa, ekran telefonu nie zgaśnie.'
     : 'Ta przeglądarka może wygasić ekran. Minutnik liczy dalej, ale sygnał usłyszysz dopiero po włączeniu ekranu.';
-  rysujWybor(); rysujWynik(); rysujMinutnik(); rysujWyborDziennika(); rysujEnergie();
+  rysujWybor(); rysujWynik(); rysujMinutnik(); rysujWyborDziennika(); podpowiedzIlosc(); rysujEnergie();
   pokazZakladke(stan.zakl);
   if (mt.koniec) {
     if (mt.koniec <= Date.now()) koniecEtapu(false);

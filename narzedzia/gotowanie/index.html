@@ -8,7 +8,7 @@
 <title>Kuchenny asystent — Solutor</title>
 <meta name="description" content="Ile wody i soli na kaszę, ryż, soczewicę i makaron, ile gotować i ile zostawić pod przykryciem — z minutnikiem dwuetapowym. Do tego dziennik dnia: wartości odżywcze z bazy USDA albo z etykiety Twojego produktu i Twoje własne cele. Działa w przeglądarce, bez kont.">
 <link rel="stylesheet" href="../wspolne.css">
-<link rel="stylesheet" href="gotowanie.css?v=4">
+<link rel="stylesheet" href="gotowanie.css?v=5">
 </head>
 <body>
 
@@ -129,6 +129,12 @@
           <label class="pole">albo wybierz z listy<select id="dz-produkt"></select></label>
           <label class="pole dz-gramy">Ile gramów<input type="text" id="dz-gramy" maxlength="6" inputmode="decimal" autocomplete="off" placeholder="np. 150"></label>
         </div>
+        <p id="dz-ostatnio" class="drobny dz-ostatnio" hidden></p>
+        <div id="dz-sztuki" class="dz-sztuki" role="group" aria-label="Liczba sztuk" hidden></div>
+        <div id="dz-zacheta" class="podpowiedz dz-zacheta" hidden>
+          <p id="dz-zacheta-tekst"></p>
+          <label class="pole-wyboru"><input type="checkbox" id="dz-zapamietaj-szt" checked> To waga jednej sztuki — zapamiętaj ją</label>
+        </div>
         <p id="dz-info" class="drobny"></p>
         <div class="akcje">
           <button type="button" id="dz-dodaj" class="przycisk glowny">Dodaj</button>
@@ -199,8 +205,8 @@
 
     <section class="ramka" aria-labelledby="dane-tytul">
       <h2 id="dane-tytul">Dane w tej przeglądarce</h2>
-      <p class="drobny bez-odstepu">Dziennik (ostatnie 30 dni), Twoje etykiety, Twoje produkty i&nbsp;cele są zapisane tylko w&nbsp;tej przeglądarce. Nikt poza Tobą ich nie widzi; po wyczyszczeniu danych przeglądarki znikną.</p>
-      <button type="button" id="usun-wszystko" class="przycisk maly ostrozny">Usuń dziennik, etykiety, produkty i&nbsp;cele</button>
+      <p class="drobny bez-odstepu">Dziennik (ostatnie 30 dni), Twoje etykiety, Twoje produkty, cele i&nbsp;zważone wagi sztuk są zapisane tylko w&nbsp;tej przeglądarce. Nikt poza Tobą ich nie widzi; po wyczyszczeniu danych przeglądarki znikną.</p>
+      <button type="button" id="usun-wszystko" class="przycisk maly ostrozny">Usuń dziennik, etykiety, produkty, cele i&nbsp;wagi sztuk</button>
       <p id="usun-komunikat" class="komunikat" aria-live="polite"></p>
     </section>
   </div>
@@ -225,9 +231,9 @@
     <button type="button" id="okno-usda" class="przycisk maly ostrozny okno-usda" hidden>Usuń moją etykietę i&nbsp;wróć do danych USDA</button>
   </dialog>
 
-  <footer class="stopka-narzedzia">Działa w&nbsp;Twojej przeglądarce: bez kont i&nbsp;ciasteczek, nic nie jest wysyłane. Przeglądarka pamięta ostatni wybór, stan minutnika, dziennik z&nbsp;ostatnich 30 dni, Twoje etykiety, produkty i&nbsp;cele, a&nbsp;dane do szacunku energii — wyłącznie wtedy, gdy zaznaczysz „Zapamiętaj”. Wartości odżywcze: USDA FoodData Central (domena publiczna) albo Twoja etykieta. Kod: <a href="https://github.com/adkacz/solutor-www/tree/main/narzedzia/gotowanie">GitHub</a>.</footer>
+  <footer class="stopka-narzedzia">Działa w&nbsp;Twojej przeglądarce: bez kont i&nbsp;ciasteczek, nic nie jest wysyłane. Przeglądarka pamięta ostatni wybór, stan minutnika, dziennik z&nbsp;ostatnich 30 dni, Twoje etykiety, produkty, cele i&nbsp;zważone wagi sztuk, a&nbsp;dane do szacunku energii — wyłącznie wtedy, gdy zaznaczysz „Zapamiętaj”. Wartości odżywcze: USDA FoodData Central (domena publiczna) albo Twoja etykieta. Kod: <a href="https://github.com/adkacz/solutor-www/tree/main/narzedzia/gotowanie">GitHub</a>.</footer>
 </main>
 
-<script src="gotowanie.js?v=4"></script>
+<script src="gotowanie.js?v=5"></script>
 </body>
 </html>

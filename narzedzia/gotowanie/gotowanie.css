@@ -119,6 +119,11 @@ input[type="range"] { width: 100%; accent-color: var(--ok); margin: 4px 0 8px; m
 .dz-dodaj .akcje { margin-top: 10px; }
 .dz-nowy { margin-top: 12px; }
 .dz-szukaj-pole { margin-bottom: 8px; }
+.dz-ostatnio { margin: 6px 0 0; }
+.dz-sztuki { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.dz-sztuki .przycisk[aria-pressed="true"] { border-color: var(--ok); background: var(--ok-soft); box-shadow: inset 0 0 0 1px var(--ok); }
+.dz-sztuki .dz-zwaz { flex-basis: 100%; border-style: dashed; font-weight: 400; color: var(--steel); }
+.dz-zacheta p { margin: 0 0 8px; }
 .dz-wyniki { list-style: none; margin: 0 0 12px; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .dz-wyniki li + li { border-top: 1px solid var(--line); }
 .dz-wyniki button { display: block; width: 100%; text-align: left; padding: 10px 12px; min-height: 48px; border: 0; background: var(--panel); font: 600 15px var(--font-body); color: var(--ink); cursor: pointer; }

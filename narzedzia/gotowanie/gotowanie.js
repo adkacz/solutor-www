@@ -576,10 +576,63 @@
     $('dz-usun-produkt').hidden = !z.wlasny;
   }
 
+  /* ---------- Wyszukiwanie produktu ---------- */
+  // Bez polskich znaków i wielkości liter: „zolty” znajdzie „żółty”.
+  function bezOgonkow(s) {
+    return s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '');
+  }
+  function wszystkieProdukty() {
+    return wlasne.map(function (x) { return { id: x.id, nazwa: x.n, kat: 'Twoje produkty' }; })
+      .concat(PRODUKTY.map(function (p) { return { id: p.id, nazwa: p.pelna, kat: p.kat + ', przed gotowaniem' }; }))
+      .concat(INNE.map(function (p) { return { id: p.id, nazwa: p.nazwa, kat: p.kat }; }));
+  }
+  // Każde wpisane słowo musi pasować do nazwy albo działu. Słowa dłuższe niż 3 litery bez ostatniej litery,
+  // żeby odmiana nie przeszkadzała: „jajka” znajdzie „jajko”, „pomidory” — „pomidor”.
+  function szukaj(tekst) {
+    var slowa = bezOgonkow(tekst).split(/[^a-z0-9%]+/).filter(Boolean).map(function (s) { return s.length > 3 ? s.slice(0, -1) : s; });
+    if (!slowa.length) return null;
+    function pasuje(t) { t = bezOgonkow(t); return slowa.every(function (s) { return t.indexOf(s) >= 0; }); }
+    // Najpierw nazwy; dział („mięso”, „owoce”) tylko wtedy, gdy żadna nazwa nie pasuje — „jajka” to jajko, nie cały nabiał.
+    var wszystkie = wszystkieProdukty(), wNazwie = wszystkie.filter(function (p) { return pasuje(p.nazwa); });
+    var znalezione = wNazwie.length ? wNazwie : wszystkie.filter(function (p) { return pasuje(p.nazwa + ' ' + p.kat); });
+    // Na górę nazwy, w których jakieś słowo zaczyna się od wpisanego tekstu („ma” › Makaron przed basmati).
+    function odPoczatku(p) { var t = ' ' + bezOgonkow(p.nazwa).replace(/[^a-z0-9%]+/g, ' '); return slowa.every(function (s) { return t.indexOf(' ' + s) >= 0; }) ? 0 : 1; }
+    return znalezione.map(function (p, i) { return { p: p, k: odPoczatku(p), i: i }; })
+      .sort(function (a, b) { return a.k - b.k || a.i - b.i; }).map(function (x) { return x.p; });
+  }
+  var wyniki = [];
+  function rysujWyniki() {
+    var tekst = $('dz-szukaj').value, lista = $('dz-wyniki'), pusto = $('dz-brak');
+    wyniki = szukaj(tekst) || [];
+    lista.textContent = '';
+    wyniki.slice(0, 10).forEach(function (p) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.dataset.wybierz = p.id;
+      b.appendChild(document.createTextNode(p.nazwa + (etykiety[p.id] ? ' · etykieta' : '')));
+      var s = document.createElement('small'); s.textContent = p.kat; b.appendChild(s);
+      li.appendChild(b); lista.appendChild(li);
+    });
+    lista.hidden = !wyniki.length;
+    pusto.hidden = !(tekst.trim() && !wyniki.length);
+    if (wyniki.length > 10) {
+      var li = document.createElement('li'); li.className = 'dz-wiecej';
+      li.textContent = 'I jeszcze ' + (wyniki.length - 10) + ' — dopisz kolejne słowo.';
+      lista.appendChild(li);
+    }
+  }
+  function wybierzZWyszukiwania(id) {
+    stan.dzProd = id; zapisz();
+    $('dz-produkt').value = id;
+    $('dz-szukaj').value = ''; rysujWyniki();
+    $('dz-komunikat').textContent = '';
+    rysujInfo();
+    $('dz-gramy').focus();
+  }
+
   /* ---------- Okno etykiety ---------- */
   var okno = null;   // { tryb: 'etykieta'|'nowy'|'wlasny', id }
   var POLA_OKNA = ['okno-kcal', 'okno-b', 'okno-t', 'okno-w', 'okno-bl'];
-  function otworzOkno(tryb, id) {
+  function otworzOkno(tryb, id, nazwaNowego) {
     okno = { tryb: tryb, id: id };
     var z = id ? zywnosc(id) : null, v = tryb === 'wlasny' ? wartosci(id).v : tryb === 'etykieta' ? etykiety[id] : null;
     $('okno-tytul').textContent = tryb === 'nowy' ? 'Nowy produkt z etykiety' : tryb === 'wlasny' ? 'Twój produkt' : 'Moja etykieta: ' + z.nazwa;
@@ -588,7 +641,7 @@
       : tryb === 'wlasny' ? 'Zmiana dotyczy nowych wpisów; wpisy już zapisane się nie zmienią.'
       : 'Produkt pojawi się na liście w dzienniku jako „Twoje produkty”.';
     $('okno-nazwa-pole').hidden = tryb === 'etykieta';
-    $('okno-nazwa').value = tryb === 'wlasny' ? z.nazwa : '';
+    $('okno-nazwa').value = tryb === 'wlasny' ? z.nazwa : (nazwaNowego || '');
     POLA_OKNA.forEach(function (p, i) { $(p).value = v && v[i] !== null ? przecinek(v[i]) : ''; });
     $('okno-usda').hidden = !(tryb === 'etykieta' && etykiety[id]);
     $('okno-blad').textContent = '';
@@ -832,6 +885,19 @@
   });
   $('dz-etykieta').addEventListener('click', function () { otworzOkno(zywnosc(stan.dzProd).wlasny ? 'wlasny' : 'etykieta', stan.dzProd); });
   $('dz-nowy').addEventListener('click', function () { otworzOkno('nowy', null); });
+  $('dz-szukaj').addEventListener('input', rysujWyniki);
+  $('dz-szukaj').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && wyniki.length) { e.preventDefault(); wybierzZWyszukiwania(wyniki[0].id); }
+    if (e.key === 'Escape') { this.value = ''; rysujWyniki(); }
+  });
+  $('dz-wyniki').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-wybierz]'); if (b) wybierzZWyszukiwania(b.dataset.wybierz);
+  });
+  $('dz-brak-nowy').addEventListener('click', function () {
+    var n = $('dz-szukaj').value.trim().replace(/\s+/g, ' ').slice(0, 60);
+    $('dz-szukaj').value = ''; rysujWyniki();
+    otworzOkno('nowy', null, n);
+  });
   dwaRazy($('dz-usun-produkt'), 'Na pewno? Kliknij jeszcze raz', function () {
     wlasne = wlasne.filter(function (x) { return x.id !== stan.dzProd; });
     pisz(KLUCZ_WLASNE, wlasne);

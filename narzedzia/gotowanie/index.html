@@ -8,7 +8,7 @@
 <title>Kuchenny asystent — Solutor</title>
 <meta name="description" content="Ile wody i soli na kaszę, ryż, soczewicę i makaron, ile gotować i ile zostawić pod przykryciem — z minutnikiem dwuetapowym. Do tego dziennik dnia: wartości odżywcze z bazy USDA albo z etykiety Twojego produktu i Twoje własne cele. Działa w przeglądarce, bez kont.">
 <link rel="stylesheet" href="../wspolne.css">
-<link rel="stylesheet" href="gotowanie.css?v=3">
+<link rel="stylesheet" href="gotowanie.css?v=4">
 </head>
 <body>
 
@@ -122,8 +122,11 @@
 
       <div class="dz-dodaj">
         <h3>Dodaj do tego dnia</h3>
+        <label class="pole dz-szukaj-pole">Szukaj produktu<input type="text" id="dz-szukaj" maxlength="60" autocomplete="off" enterkeyhint="search" placeholder="np. jajko, ryż, migdały" aria-controls="dz-wyniki"></label>
+        <ul id="dz-wyniki" class="dz-wyniki" aria-label="Znalezione produkty" hidden></ul>
+        <p id="dz-brak" class="drobny dz-brak" hidden>Nie ma go na liście. <button type="button" id="dz-brak-nowy" class="przycisk maly">+ Dodaj z&nbsp;etykiety</button></p>
         <div class="dz-pola">
-          <label class="pole">Produkt<select id="dz-produkt"></select></label>
+          <label class="pole">albo wybierz z listy<select id="dz-produkt"></select></label>
           <label class="pole dz-gramy">Ile gramów<input type="text" id="dz-gramy" maxlength="6" inputmode="decimal" autocomplete="off" placeholder="np. 150"></label>
         </div>
         <p id="dz-info" class="drobny"></p>
@@ -225,6 +228,6 @@
   <footer class="stopka-narzedzia">Działa w&nbsp;Twojej przeglądarce: bez kont i&nbsp;ciasteczek, nic nie jest wysyłane. Przeglądarka pamięta ostatni wybór, stan minutnika, dziennik z&nbsp;ostatnich 30 dni, Twoje etykiety, produkty i&nbsp;cele, a&nbsp;dane do szacunku energii — wyłącznie wtedy, gdy zaznaczysz „Zapamiętaj”. Wartości odżywcze: USDA FoodData Central (domena publiczna) albo Twoja etykieta. Kod: <a href="https://github.com/adkacz/solutor-www/tree/main/narzedzia/gotowanie">GitHub</a>.</footer>
 </main>
 
-<script src="gotowanie.js?v=3"></script>
+<script src="gotowanie.js?v=4"></script>
 </body>
 </html>

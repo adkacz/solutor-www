@@ -81,6 +81,68 @@ input[type="range"] { width: 100%; accent-color: var(--ok); margin: 4px 0 8px; m
 .en-zrodla li { margin-bottom: 6px; }
 .en-zrodla a, #odz-zrodlo a { color: var(--ember); }
 
+.odz-akcje { margin-top: 12px; }
+
+/* Zakładki */
+.zakladki { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 0 0 16px; }
+.zakladki button {
+  padding: 10px 16px; border: 1px solid transparent; border-bottom: 0; border-radius: 10px 10px 0 0; background: none;
+  font: 600 16px var(--font-body); color: var(--steel); cursor: pointer; min-height: 44px; margin-bottom: -1px;
+}
+.zakladki button[aria-selected="true"] { background: var(--panel); border-color: var(--line); border-bottom: 1px solid var(--panel); color: var(--ink); }
+.zakladki button:hover { color: var(--ink); }
+.zakladki button:focus-visible { outline: 3px solid var(--ember); outline-offset: -3px; }
+
+/* Dziennik dnia */
+.dz-gora { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.dz-gora h2 { margin: 0; text-align: center; flex: 1; }
+.dz-gora .przycisk { font-size: 20px; min-width: 44px; min-height: 44px; }
+.dz-gora .przycisk:disabled { opacity: .35; cursor: default; }
+.dz-suma { display: grid; gap: 10px; }
+.dz-wiersz-gora { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
+.dz-wiersz-gora .kafel-etykieta { min-width: 108px; }
+.dz-wiersz-gora b { font-size: 18px; color: var(--ink); }
+.dz-cel { font-size: 13px; color: var(--steel); margin-left: auto; }
+.pasek { position: relative; height: 10px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); margin-top: 4px; overflow: hidden; }
+.pasek-wyp { position: absolute; left: 0; top: 0; bottom: 0; background: var(--ok); border-radius: 999px; }
+.pasek-znak { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); }
+.dz-wpisy { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.dz-wpisy li { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.dz-godz { font-family: var(--font-mono); font-size: 13px; color: var(--steel); }
+.dz-opis { min-width: 0; }
+.dz-nazwa { display: block; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.dz-opis small { display: block; font-size: 13px; color: var(--steel); }
+.dz-wpisy b { color: var(--ink); white-space: nowrap; }
+.dz-dodaj { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.dz-pola { display: grid; grid-template-columns: minmax(0, 1fr) 130px; gap: 12px; align-items: end; }
+.dz-pola select { min-width: 0; }
+.dz-dodaj .akcje { margin-top: 10px; }
+.dz-nowy { margin-top: 12px; }
+.dz-dodaj #dz-info a { color: var(--ember); }
+.cele-gramy { margin-top: 12px; }
+#cel-proc-info { margin-top: 8px; }
+
+/* Okno etykiety */
+.okno { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; max-width: 520px; width: calc(100% - 24px); color: var(--text); background: var(--panel); }
+.okno::backdrop { background: rgba(22, 35, 43, .45); }
+.okno h2 { margin-bottom: 6px; }
+.okno .pole { margin-top: 10px; }
+.okno-pola { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.okno .akcje { margin-top: 12px; }
+.okno-usda { margin-top: 12px; width: 100%; }
+
+@media (max-width: 560px) {
+  .dz-pola { grid-template-columns: 1fr; }
+  .cele-gramy, .okno-pola { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dz-wpisy li { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "opis kcal" "godz usun"; row-gap: 4px; }
+  .dz-wpisy .dz-opis { grid-area: opis; }
+  .dz-wpisy b { grid-area: kcal; }
+  .dz-wpisy .dz-godz { grid-area: godz; }
+  .dz-wpisy .przycisk { grid-area: usun; justify-self: end; }
+  .dz-cel { margin-left: 0; flex-basis: 100%; }
+  .okno { padding: 16px; }
+}
+
 @media (max-width: 560px) {
   .kafle { grid-template-columns: 1fr 1fr; }
   .kafle-odz { grid-template-columns: repeat(2, minmax(0, 1fr)); }

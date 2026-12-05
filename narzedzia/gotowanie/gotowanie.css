@@ -118,6 +118,14 @@ input[type="range"] { width: 100%; accent-color: var(--ok); margin: 4px 0 8px; m
 .dz-pola select { min-width: 0; }
 .dz-dodaj .akcje { margin-top: 10px; }
 .dz-nowy { margin-top: 12px; }
+.dz-szukaj-pole { margin-bottom: 8px; }
+.dz-wyniki { list-style: none; margin: 0 0 12px; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.dz-wyniki li + li { border-top: 1px solid var(--line); }
+.dz-wyniki button { display: block; width: 100%; text-align: left; padding: 10px 12px; min-height: 48px; border: 0; background: var(--panel); font: 600 15px var(--font-body); color: var(--ink); cursor: pointer; }
+.dz-wyniki button:hover { background: var(--ok-soft); }
+.dz-wyniki small { display: block; font-weight: 400; font-size: 13px; color: var(--steel); }
+.dz-wiecej { padding: 8px 12px; font-size: 13px; color: var(--steel); }
+.dz-brak { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
 .dz-dodaj #dz-info a { color: var(--ember); }
 .cele-gramy { margin-top: 12px; }
 #cel-proc-info { margin-top: 8px; }

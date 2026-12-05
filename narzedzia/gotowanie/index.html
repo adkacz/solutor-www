@@ -6,132 +6,225 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Kuchenny asystent — Solutor</title>
-<meta name="description" content="Ile wody i soli na kaszę, ryż, soczewicę i makaron, ile gotować i ile zostawić pod przykryciem — z minutnikiem dwuetapowym, wartościami odżywczymi porcji i szacunkiem dziennej energii. Działa w przeglądarce, bez kont.">
+<meta name="description" content="Ile wody i soli na kaszę, ryż, soczewicę i makaron, ile gotować i ile zostawić pod przykryciem — z minutnikiem dwuetapowym. Do tego dziennik dnia: wartości odżywcze z bazy USDA albo z etykiety Twojego produktu i Twoje własne cele. Działa w przeglądarce, bez kont.">
 <link rel="stylesheet" href="../wspolne.css">
-<link rel="stylesheet" href="gotowanie.css?v=2">
+<link rel="stylesheet" href="gotowanie.css?v=3">
 </head>
 <body>
 
 <main class="karta">
   <nav class="okruszki" aria-label="Ścieżka"><a href="../../">Solutor.pl</a> › <a href="../">Narzędzia</a></nav>
   <h1>Kuchenny asystent</h1>
-  <p class="podtytul">Ile wody i&nbsp;soli na kaszę, ryż, soczewicę i&nbsp;makaron, ile gotować i&nbsp;ile zostawić pod przykryciem. Minutnik prowadzi przez oba etapy, a&nbsp;pod nim są wartości odżywcze porcji.</p>
+  <p class="podtytul">Ile wody i&nbsp;soli na kaszę, ryż, soczewicę i&nbsp;makaron, ile gotować i&nbsp;ile zostawić pod przykryciem. W&nbsp;dzienniku dnia zapisujesz, co zjadłeś, i&nbsp;widzisz sumę.</p>
   <noscript><p class="podpowiedz">To narzędzie działa w&nbsp;Twojej przeglądarce i&nbsp;wymaga włączonego JavaScriptu.</p></noscript>
 
-  <div id="kategorie" class="kategorie" role="group" aria-label="Rodzaj"></div>
-  <div id="produkty" class="produkty" role="group" aria-label="Produkt"></div>
+  <div class="zakladki" role="tablist" aria-label="Część narzędzia">
+    <button type="button" role="tab" id="zakl-gotowanie" aria-controls="panel-gotowanie" aria-selected="true">Gotowanie</button>
+    <button type="button" role="tab" id="zakl-dziennik" aria-controls="panel-dziennik" aria-selected="false" tabindex="-1">Dziennik dnia</button>
+  </div>
 
-  <section class="ramka ramka-biala" aria-labelledby="nazwa">
-    <div class="naglowek-produktu">
-      <div>
-        <div id="kategoria" class="nad-nazwa"></div>
-        <h2 id="nazwa"></h2>
+  <div id="panel-gotowanie" role="tabpanel" aria-labelledby="zakl-gotowanie">
+    <div id="kategorie" class="kategorie" role="group" aria-label="Rodzaj"></div>
+    <div id="produkty" class="produkty" role="group" aria-label="Produkt"></div>
+
+    <section class="ramka ramka-biala" aria-labelledby="nazwa">
+      <div class="naglowek-produktu">
+        <div>
+          <div id="kategoria" class="nad-nazwa"></div>
+          <h2 id="nazwa"></h2>
+        </div>
+        <label class="waga-pole">
+          <span class="tylko-czytnik">Waga suchego produktu w gramach</span>
+          <input type="number" id="waga" min="10" max="2000" step="5" inputmode="numeric">
+          <span aria-hidden="true">g</span>
+        </label>
       </div>
-      <label class="waga-pole">
-        <span class="tylko-czytnik">Waga suchego produktu w gramach</span>
-        <input type="number" id="waga" min="10" max="2000" step="5" inputmode="numeric">
-        <span aria-hidden="true">g</span>
+      <input type="range" id="suwak" min="20" max="500" step="5" aria-label="Waga suchego produktu">
+      <div class="szybkie" role="group" aria-label="Szybki wybór wagi">
+        <button type="button" class="przycisk maly" data-waga="50">50 g</button>
+        <button type="button" class="przycisk maly" data-waga="100">100 g</button>
+        <button type="button" class="przycisk maly" data-waga="150">150 g</button>
+        <button type="button" class="przycisk maly" data-waga="200">200 g</button>
+      </div>
+      <p class="drobny">Waga suchego produktu, przed gotowaniem.</p>
+
+      <div class="kafle">
+        <div class="kafel woda"><span class="kafel-etykieta">Woda</span><b id="woda"></b><span id="woda-pod" class="kafel-pod"></span></div>
+        <div class="kafel sol"><span class="kafel-etykieta">Sól</span><b id="sol"></b><span id="sol-pod" class="kafel-pod"></span></div>
+        <div class="kafel czas"><span class="kafel-etykieta">Czas</span><b id="czas"></b><span id="czas-pod" class="kafel-pod"></span></div>
+      </div>
+      <p id="wskazowki" class="wskazowki"></p>
+    </section>
+
+    <section class="ramka minutnik" aria-labelledby="minutnik-tytul">
+      <div class="minutnik-gora">
+        <h2 id="minutnik-tytul">Minutnik</h2>
+        <span id="etap" class="etap"></span>
+      </div>
+      <div id="alarm" class="alarm" hidden role="alert">
+        <p id="alarm-tekst"></p>
+        <button type="button" id="alarm-dalej" class="przycisk glowny"></button>
+        <button type="button" id="alarm-ok" class="przycisk">OK</button>
+      </div>
+      <div class="tarcza">
+        <button type="button" id="minus" class="przycisk maly" aria-label="Odejmij minutę">−1 min</button>
+        <div id="zegar" class="zegar" role="timer" aria-live="off">00:00</div>
+        <button type="button" id="plus" class="przycisk maly" aria-label="Dodaj minutę">+1 min</button>
+      </div>
+      <div class="akcje">
+        <button type="button" id="start" class="przycisk glowny">Start</button>
+        <button type="button" id="od-nowa" class="przycisk">Od nowa</button>
+      </div>
+      <button type="button" id="pomin" class="przycisk maly pomin">Od razu do odstawienia pod przykryciem</button>
+      <p id="ekran" class="drobny"></p>
+    </section>
+
+    <section class="ramka ramka-biala" aria-labelledby="odzywcze-tytul">
+      <div class="minutnik-gora">
+        <h2 id="odzywcze-tytul">Wartości odżywcze</h2>
+        <label class="porcje-pole">Na ile porcji
+          <input type="number" id="porcje" min="1" max="12" step="1" inputmode="numeric" value="1">
+        </label>
+      </div>
+      <p id="odz-co" class="drobny"></p>
+      <div class="kafle kafle-odz">
+        <div class="kafel"><span class="kafel-etykieta">Energia</span><b id="odz-kcal"></b></div>
+        <div class="kafel"><span class="kafel-etykieta">Białko</span><b id="odz-bialko"></b></div>
+        <div class="kafel"><span class="kafel-etykieta">Tłuszcz</span><b id="odz-tluszcz"></b></div>
+        <div class="kafel"><span class="kafel-etykieta">Węglowodany</span><b id="odz-wegle"></b><span id="odz-wegle-pod" class="kafel-pod">bez błonnika</span></div>
+        <div class="kafel"><span class="kafel-etykieta">Błonnik</span><b id="odz-blonnik"></b></div>
+      </div>
+      <p id="odz-udzial" class="wskazowki" hidden></p>
+      <div class="akcje odz-akcje">
+        <button type="button" id="odz-dodaj" class="przycisk glowny">Dodaj porcję do dziennika</button>
+        <button type="button" id="odz-etykieta" class="przycisk">Moja etykieta</button>
+      </div>
+      <p id="odz-komunikat" class="komunikat" aria-live="polite"></p>
+      <p id="odz-zrodlo" class="drobny"></p>
+      <p class="drobny">Liczby dotyczą suchego produktu, który wsypujesz do garnka (woda nie dodaje energii). Węglowodany są podane jak na polskich etykietach: bez błonnika, a&nbsp;błonnik osobno. Masz opakowanie pod ręką? Przepisz z&nbsp;niego wartości przyciskiem „Moja etykieta” — od tej chwili liczą się one zamiast danych USDA.</p>
+    </section>
+
+    <p class="drobny">Proporcje i&nbsp;czasy są orientacyjne: zależą od producenta, garnka i&nbsp;kuchenki. Przy makaronie czas z&nbsp;opakowania jest ważniejszy niż tutaj — popraw go przyciskami ±1&nbsp;min.</p>
+  </div>
+
+  <div id="panel-dziennik" role="tabpanel" aria-labelledby="zakl-dziennik" hidden>
+    <section class="ramka ramka-biala" aria-labelledby="dz-tytul">
+      <div class="dz-gora">
+        <button type="button" id="dz-wstecz" class="przycisk maly" aria-label="Dzień wcześniej">‹</button>
+        <h2 id="dz-tytul"></h2>
+        <button type="button" id="dz-dalej" class="przycisk maly" aria-label="Dzień później">›</button>
+      </div>
+      <div id="dz-suma" class="dz-suma"></div>
+      <p id="dz-uwaga" class="drobny" hidden></p>
+
+      <ul id="dz-wpisy" class="dz-wpisy" aria-label="Wpisy z tego dnia"></ul>
+      <p id="dz-pusto" class="drobny">Nic jeszcze nie zapisano.</p>
+
+      <div class="dz-dodaj">
+        <h3>Dodaj do tego dnia</h3>
+        <div class="dz-pola">
+          <label class="pole">Produkt<select id="dz-produkt"></select></label>
+          <label class="pole dz-gramy">Ile gramów<input type="text" id="dz-gramy" maxlength="6" inputmode="decimal" autocomplete="off" placeholder="np. 150"></label>
+        </div>
+        <p id="dz-info" class="drobny"></p>
+        <div class="akcje">
+          <button type="button" id="dz-dodaj" class="przycisk glowny">Dodaj</button>
+          <button type="button" id="dz-etykieta" class="przycisk">Moja etykieta</button>
+          <button type="button" id="dz-usun-produkt" class="przycisk ostrozny" hidden>Usuń mój produkt</button>
+        </div>
+        <p id="dz-komunikat" class="komunikat" aria-live="polite"></p>
+        <button type="button" id="dz-nowy" class="przycisk maly dz-nowy">+ Nowy produkt z&nbsp;etykiety</button>
+        <p class="drobny">Twarogu, kefiru, skyru, polskich wędlin i&nbsp;wielu gotowych produktów nie ma w&nbsp;bazie USDA w&nbsp;takiej postaci, jaką kupujesz w&nbsp;Polsce. Dodaj je z&nbsp;etykiety — wtedy liczysz na danych swojego produktu.</p>
+      </div>
+    </section>
+
+    <section class="ramka" aria-labelledby="cele-tytul">
+      <h2 id="cele-tytul">Twoje cele dzienne</h2>
+      <p class="drobny bez-odstepu">Wpisujesz je sam, wszystkie są opcjonalne. Narzędzie niczego nie podpowiada — przy wpisanym celu pokazuje pasek, bez wpisanego same liczby.</p>
+      <fieldset class="plec">
+        <legend>Energia</legend>
+        <label class="pole-wyboru"><input type="radio" name="cel-tryb" value="kcal"> liczbą kcal</label>
+        <label class="pole-wyboru"><input type="radio" name="cel-tryb" value="proc"> procentem szacunku ze wzoru</label>
+      </fieldset>
+      <div class="pola">
+        <label class="pole" id="cel-kcal-pole">Cel energii (kcal)<input type="number" id="cel-kcal" min="1" max="10000" step="10" inputmode="numeric"></label>
+        <label class="pole" id="cel-proc-pole" hidden>Procent szacunku (%)<input type="number" id="cel-proc" min="1" max="300" step="1" inputmode="numeric"></label>
+      </div>
+      <p id="cel-proc-info" class="drobny" hidden></p>
+      <div class="pola cele-gramy">
+        <label class="pole">Białko (g)<input type="number" id="cel-b" min="1" max="1000" step="1" inputmode="numeric"></label>
+        <label class="pole">Tłuszcz (g)<input type="number" id="cel-t" min="1" max="1000" step="1" inputmode="numeric"></label>
+        <label class="pole">Węglowodany (g)<input type="number" id="cel-w" min="1" max="2000" step="1" inputmode="numeric"></label>
+        <label class="pole">Błonnik (g)<input type="number" id="cel-bl" min="1" max="300" step="1" inputmode="numeric"></label>
+      </div>
+    </section>
+
+    <section class="ramka" aria-labelledby="energia-tytul">
+      <h2 id="energia-tytul">Szacunek dziennej energii</h2>
+      <p class="drobny bez-odstepu">Wzór Mifflina-St Jeora i&nbsp;współczynniki aktywności z&nbsp;raportu FAO/WHO/UNU. Kalkulator niczego nie zaleca: pokazuje tylko, ile wychodzi ze wzoru.</p>
+      <fieldset class="plec">
+        <legend>Płeć (wzór ma osobną wersję dla kobiet i&nbsp;mężczyzn)</legend>
+        <label class="pole-wyboru"><input type="radio" name="plec" value="k"> kobieta</label>
+        <label class="pole-wyboru"><input type="radio" name="plec" value="m"> mężczyzna</label>
+      </fieldset>
+      <div class="pola">
+        <label class="pole">Wiek (lata)<input type="number" id="en-wiek" min="19" max="78" step="1" inputmode="numeric"></label>
+        <label class="pole">Wzrost (cm)<input type="number" id="en-wzrost" min="100" max="250" step="1" inputmode="numeric"></label>
+        <label class="pole">Masa ciała (kg)<input type="number" id="en-masa" min="30" max="300" step="0.1" inputmode="decimal"></label>
+      </div>
+      <label class="pole tryb">Tryb życia
+        <select id="en-tryb">
+          <option value="">— wybierz —</option>
+          <option value="1">Siedzący lub mało aktywny (PAL 1,40–1,69)</option>
+          <option value="2">Aktywny lub umiarkowanie aktywny (PAL 1,70–1,99)</option>
+          <option value="3">Bardzo aktywny (PAL 2,00–2,40)</option>
+        </select>
       </label>
-    </div>
-    <input type="range" id="suwak" min="20" max="500" step="5" aria-label="Waga suchego produktu">
-    <div class="szybkie" role="group" aria-label="Szybki wybór wagi">
-      <button type="button" class="przycisk maly" data-waga="50">50 g</button>
-      <button type="button" class="przycisk maly" data-waga="100">100 g</button>
-      <button type="button" class="przycisk maly" data-waga="150">150 g</button>
-      <button type="button" class="przycisk maly" data-waga="200">200 g</button>
-    </div>
-    <p class="drobny">Waga suchego produktu, przed gotowaniem.</p>
+      <div id="en-wynik" class="en-wynik" aria-live="polite"></div>
+      <label class="pole-wyboru pamietaj"><input type="checkbox" id="en-pamietaj"> Zapamiętaj te dane w&nbsp;tej przeglądarce</label>
+      <details class="en-zrodla">
+        <summary>Skąd te liczby i&nbsp;czego wzór nie obejmuje</summary>
+        <ul>
+          <li><b>Spoczynkowa przemiana materii</b> = 10 × masa (kg) + 6,25 × wzrost (cm) − 5 × wiek (lata) + 5 u&nbsp;mężczyzn albo − 161 u&nbsp;kobiet. Wzór wyprowadzono z&nbsp;pomiarów 498 zdrowych osób w&nbsp;wieku 19–78 lat, o&nbsp;prawidłowej masie ciała i&nbsp;otyłych (Mifflin i&nbsp;in., <i>American Journal of Clinical Nutrition</i>, 1990). Poza tym wiekiem kalkulator nie liczy.</li>
+          <li><b>Dzienne zapotrzebowanie</b> = przemiana spoczynkowa × współczynnik aktywności (PAL). Zakresy PAL dla trzech trybów życia pochodzą z&nbsp;tabeli 5.3 raportu FAO/WHO/UNU <i>Human energy requirements</i> (2004), rozdział o&nbsp;dorosłych. Według raportu wartości powyżej 2,40 trudno utrzymać przez dłuższy czas.</li>
+          <li><b>Dokładność.</b> W&nbsp;przeglądzie badań (Frankenfield i&nbsp;in., <i>Journal of the American Dietetic Association</i>, 2005) ten wzór najczęściej z&nbsp;czterech porównanych trafiał w&nbsp;10% od pomiaru, ale autorzy opisują istotne błędy u&nbsp;pojedynczych osób. Dokładną wartość daje tylko pomiar (kalorymetria pośrednia).</li>
+          <li><b>Czego nie ma.</b> Ciąża i&nbsp;karmienie piersią mają w&nbsp;raporcie FAO/WHO/UNU osobne, dodatkowe zapotrzebowanie, którego ten kalkulator nie liczy.</li>
+        </ul>
+        <p class="drobny">Źródła: <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/">Mifflin i&nbsp;in. 1990</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/15883556/">Frankenfield i&nbsp;in. 2005</a> · <a href="https://www.fao.org/4/y5686e/y5686e07.htm">FAO/WHO/UNU 2004, rozdział 5</a></p>
+      </details>
+    </section>
 
-    <div class="kafle">
-      <div class="kafel woda"><span class="kafel-etykieta">Woda</span><b id="woda"></b><span id="woda-pod" class="kafel-pod"></span></div>
-      <div class="kafel sol"><span class="kafel-etykieta">Sól</span><b id="sol"></b><span id="sol-pod" class="kafel-pod"></span></div>
-      <div class="kafel czas"><span class="kafel-etykieta">Czas</span><b id="czas"></b><span id="czas-pod" class="kafel-pod"></span></div>
-    </div>
-    <p id="wskazowki" class="wskazowki"></p>
-  </section>
+    <section class="ramka" aria-labelledby="dane-tytul">
+      <h2 id="dane-tytul">Dane w tej przeglądarce</h2>
+      <p class="drobny bez-odstepu">Dziennik (ostatnie 30 dni), Twoje etykiety, Twoje produkty i&nbsp;cele są zapisane tylko w&nbsp;tej przeglądarce. Nikt poza Tobą ich nie widzi; po wyczyszczeniu danych przeglądarki znikną.</p>
+      <button type="button" id="usun-wszystko" class="przycisk maly ostrozny">Usuń dziennik, etykiety, produkty i&nbsp;cele</button>
+      <p id="usun-komunikat" class="komunikat" aria-live="polite"></p>
+    </section>
+  </div>
 
-  <section class="ramka minutnik" aria-labelledby="minutnik-tytul">
-    <div class="minutnik-gora">
-      <h2 id="minutnik-tytul">Minutnik</h2>
-      <span id="etap" class="etap"></span>
+  <dialog id="okno-etykieta" class="okno" aria-labelledby="okno-tytul">
+    <h2 id="okno-tytul"></h2>
+    <p id="okno-opis" class="drobny bez-odstepu"></p>
+    <label class="pole" id="okno-nazwa-pole">Nazwa produktu<input type="text" id="okno-nazwa" maxlength="60" autocomplete="off"></label>
+    <p class="drobny">Wartości z&nbsp;tabeli na opakowaniu, <b>w&nbsp;100&nbsp;g</b> produktu.</p>
+    <div class="pola okno-pola">
+      <label class="pole">Energia (kcal)<input type="text" id="okno-kcal" maxlength="6" autocomplete="off" inputmode="decimal"></label>
+      <label class="pole">Tłuszcz (g)<input type="text" id="okno-t" maxlength="6" autocomplete="off" inputmode="decimal"></label>
+      <label class="pole">Węglowodany (g)<input type="text" id="okno-w" maxlength="6" autocomplete="off" inputmode="decimal"></label>
+      <label class="pole">Błonnik (g)<input type="text" id="okno-bl" maxlength="6" autocomplete="off" inputmode="decimal" placeholder="jeśli podany"></label>
+      <label class="pole">Białko (g)<input type="text" id="okno-b" maxlength="6" autocomplete="off" inputmode="decimal"></label>
     </div>
-    <div id="alarm" class="alarm" hidden role="alert">
-      <p id="alarm-tekst"></p>
-      <button type="button" id="alarm-dalej" class="przycisk glowny"></button>
-      <button type="button" id="alarm-ok" class="przycisk">OK</button>
-    </div>
-    <div class="tarcza">
-      <button type="button" id="minus" class="przycisk maly" aria-label="Odejmij minutę">−1 min</button>
-      <div id="zegar" class="zegar" role="timer" aria-live="off">00:00</div>
-      <button type="button" id="plus" class="przycisk maly" aria-label="Dodaj minutę">+1 min</button>
-    </div>
+    <p id="okno-blad" class="komunikat blad" aria-live="polite"></p>
     <div class="akcje">
-      <button type="button" id="start" class="przycisk glowny">Start</button>
-      <button type="button" id="od-nowa" class="przycisk">Od nowa</button>
+      <button type="button" id="okno-zapisz" class="przycisk glowny">Zapisz</button>
+      <button type="button" id="okno-anuluj" class="przycisk">Anuluj</button>
     </div>
-    <button type="button" id="pomin" class="przycisk maly pomin">Od razu do odstawienia pod przykryciem</button>
-    <p id="ekran" class="drobny"></p>
-  </section>
+    <button type="button" id="okno-usda" class="przycisk maly ostrozny okno-usda" hidden>Usuń moją etykietę i&nbsp;wróć do danych USDA</button>
+  </dialog>
 
-  <section class="ramka ramka-biala" aria-labelledby="odzywcze-tytul">
-    <div class="minutnik-gora">
-      <h2 id="odzywcze-tytul">Wartości odżywcze</h2>
-      <label class="porcje-pole">Na ile porcji
-        <input type="number" id="porcje" min="1" max="12" step="1" inputmode="numeric" value="1">
-      </label>
-    </div>
-    <p id="odz-co" class="drobny"></p>
-    <div class="kafle kafle-odz">
-      <div class="kafel"><span class="kafel-etykieta">Energia</span><b id="odz-kcal"></b></div>
-      <div class="kafel"><span class="kafel-etykieta">Białko</span><b id="odz-bialko"></b></div>
-      <div class="kafel"><span class="kafel-etykieta">Tłuszcz</span><b id="odz-tluszcz"></b></div>
-      <div class="kafel"><span class="kafel-etykieta">Węglowodany</span><b id="odz-wegle"></b><span class="kafel-pod">ogółem, z błonnikiem</span></div>
-      <div class="kafel"><span class="kafel-etykieta">Błonnik</span><b id="odz-blonnik"></b></div>
-    </div>
-    <p id="odz-udzial" class="wskazowki" hidden></p>
-    <p id="odz-zrodlo" class="drobny"></p>
-    <p class="drobny">Liczby dotyczą suchego produktu, który wsypujesz do garnka (woda nie dodaje energii). Węglowodany podajemy tak jak USDA: razem z&nbsp;błonnikiem (na polskich etykietach błonnik jest osobno). Etykieta konkretnego produktu może podawać nieco inne liczby.</p>
-  </section>
-
-  <section class="ramka" aria-labelledby="energia-tytul">
-    <h2 id="energia-tytul">Szacunek dziennej energii</h2>
-    <p class="drobny bez-odstepu">Wzór Mifflina-St Jeora i&nbsp;współczynniki aktywności z&nbsp;raportu FAO/WHO/UNU. Kalkulator niczego nie zaleca: nie podaje celu, deficytu ani podziału na białko, tłuszcze i&nbsp;węglowodany.</p>
-    <fieldset class="plec">
-      <legend>Płeć (wzór ma osobną wersję dla kobiet i&nbsp;mężczyzn)</legend>
-      <label class="pole-wyboru"><input type="radio" name="plec" value="k"> kobieta</label>
-      <label class="pole-wyboru"><input type="radio" name="plec" value="m"> mężczyzna</label>
-    </fieldset>
-    <div class="pola">
-      <label class="pole">Wiek (lata)<input type="number" id="en-wiek" min="19" max="78" step="1" inputmode="numeric"></label>
-      <label class="pole">Wzrost (cm)<input type="number" id="en-wzrost" min="100" max="250" step="1" inputmode="numeric"></label>
-      <label class="pole">Masa ciała (kg)<input type="number" id="en-masa" min="30" max="300" step="0.1" inputmode="decimal"></label>
-    </div>
-    <label class="pole tryb">Tryb życia
-      <select id="en-tryb">
-        <option value="">— wybierz —</option>
-        <option value="1">Siedzący lub mało aktywny (PAL 1,40–1,69)</option>
-        <option value="2">Aktywny lub umiarkowanie aktywny (PAL 1,70–1,99)</option>
-        <option value="3">Bardzo aktywny (PAL 2,00–2,40)</option>
-      </select>
-    </label>
-    <div id="en-wynik" class="en-wynik" aria-live="polite"></div>
-    <label class="pole-wyboru pamietaj"><input type="checkbox" id="en-pamietaj"> Zapamiętaj te dane w&nbsp;tej przeglądarce</label>
-    <details class="en-zrodla">
-      <summary>Skąd te liczby i&nbsp;czego wzór nie obejmuje</summary>
-      <ul>
-        <li><b>Spoczynkowa przemiana materii</b> = 10 × masa (kg) + 6,25 × wzrost (cm) − 5 × wiek (lata) + 5 u&nbsp;mężczyzn albo − 161 u&nbsp;kobiet. Wzór wyprowadzono z&nbsp;pomiarów 498 zdrowych osób w&nbsp;wieku 19–78 lat, o&nbsp;prawidłowej masie ciała i&nbsp;otyłych (Mifflin i&nbsp;in., <i>American Journal of Clinical Nutrition</i>, 1990). Poza tym wiekiem kalkulator nie liczy.</li>
-        <li><b>Dzienne zapotrzebowanie</b> = przemiana spoczynkowa × współczynnik aktywności (PAL). Zakresy PAL dla trzech trybów życia pochodzą z&nbsp;tabeli 5.3 raportu FAO/WHO/UNU <i>Human energy requirements</i> (2004), rozdział o&nbsp;dorosłych. Według raportu wartości powyżej 2,40 trudno utrzymać przez dłuższy czas.</li>
-        <li><b>Dokładność.</b> W&nbsp;przeglądzie badań (Frankenfield i&nbsp;in., <i>Journal of the American Dietetic Association</i>, 2005) ten wzór najczęściej z&nbsp;czterech porównanych trafiał w&nbsp;10% od pomiaru, ale autorzy opisują istotne błędy u&nbsp;pojedynczych osób. Dokładną wartość daje tylko pomiar (kalorymetria pośrednia).</li>
-        <li><b>Czego nie ma.</b> Ciąża i&nbsp;karmienie piersią mają w&nbsp;raporcie FAO/WHO/UNU osobne, dodatkowe zapotrzebowanie, którego ten kalkulator nie liczy.</li>
-      </ul>
-      <p class="drobny">Źródła: <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/">Mifflin i&nbsp;in. 1990</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/15883556/">Frankenfield i&nbsp;in. 2005</a> · <a href="https://www.fao.org/4/y5686e/y5686e07.htm">FAO/WHO/UNU 2004, rozdział 5</a></p>
-    </details>
-  </section>
-
-  <p class="drobny">Proporcje i&nbsp;czasy są orientacyjne: zależą od producenta, garnka i&nbsp;kuchenki. Przy makaronie czas z&nbsp;opakowania jest ważniejszy niż tutaj — popraw go przyciskami ±1&nbsp;min.</p>
-  <footer class="stopka-narzedzia">Działa w&nbsp;Twojej przeglądarce: bez kont i&nbsp;ciasteczek, nic nie jest wysyłane. Przeglądarka pamięta tylko ostatni wybór i&nbsp;stan minutnika, a&nbsp;dane do szacunku energii — wyłącznie wtedy, gdy zaznaczysz „Zapamiętaj”. Kod: <a href="https://github.com/adkacz/solutor-www/tree/main/narzedzia/gotowanie">GitHub</a>.</footer>
+  <footer class="stopka-narzedzia">Działa w&nbsp;Twojej przeglądarce: bez kont i&nbsp;ciasteczek, nic nie jest wysyłane. Przeglądarka pamięta ostatni wybór, stan minutnika, dziennik z&nbsp;ostatnich 30 dni, Twoje etykiety, produkty i&nbsp;cele, a&nbsp;dane do szacunku energii — wyłącznie wtedy, gdy zaznaczysz „Zapamiętaj”. Wartości odżywcze: USDA FoodData Central (domena publiczna) albo Twoja etykieta. Kod: <a href="https://github.com/adkacz/solutor-www/tree/main/narzedzia/gotowanie">GitHub</a>.</footer>
 </main>
 
-<script src="gotowanie.js?v=2"></script>
+<script src="gotowanie.js?v=3"></script>
 </body>
 </html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Duch — Asystent nawyków — Solutor</title>
+<meta name="description" content="Chwila wyciszenia: modlitwa głębi albo medytacja z dzwonkiem misy na początek i koniec. Czarny ekran bez zegara, własne nazwane chwile, spokojny zapis czasu i notatka po chwili. Działa w przeglądarce, bez kont.">
+<link rel="stylesheet" href="../../wspolne.css">
+<link rel="stylesheet" href="../nawyki.css?v=1">
+<link rel="stylesheet" href="duch.css?v=1">
+</head>
+<body data-obszar="duch">
+
+<main class="karta">
+  <nav class="okruszki" aria-label="Ścieżka"><a href="../../../">Solutor.pl</a> › <a href="../../">Narzędzia</a></nav>
+  <h1>Asystent nawyków</h1>
+  <nav class="obszary" aria-label="Obszar"><a href="../jedzenie/">Jedzenie</a><a href="../ruch/">Ruch</a><a href="./" aria-current="page">Duch</a></nav>
+  <p class="podtytul">Chwila wyciszenia: modlitwa głębi albo medytacja. Dzwonek zaczyna i&nbsp;kończy, a&nbsp;ekran zostaje czarny, żeby nic nie odciągało uwagi — także zegar.</p>
+  <noscript><p class="podpowiedz">To narzędzie działa w&nbsp;Twojej przeglądarce i&nbsp;wymaga włączonego JavaScriptu.</p></noscript>
+
+  <section class="ramka ramka-biala" aria-labelledby="ch-tytul">
+    <h2 id="ch-tytul">Chwila wyciszenia</h2>
+    <div id="ch-lista" class="kategorie" role="group" aria-label="Twoje chwile"></div>
+
+    <div class="pola">
+      <label class="pole">Nazwa chwili<input type="text" id="ch-nazwa" maxlength="40" autocomplete="off" placeholder="np. Poranna cisza"></label>
+    </div>
+    <fieldset class="wybor">
+      <legend>Rodzaj</legend>
+      <label class="pole-wyboru"><input type="radio" name="rodzaj" value="modlitwa"> modlitwa głębi</label>
+      <label class="pole-wyboru"><input type="radio" name="rodzaj" value="medytacja"> medytacja</label>
+    </fieldset>
+
+    <div class="pola">
+      <label class="pole" id="ch-min-pole">Czas (min)<input type="number" id="ch-min" min="1" max="120" step="1" inputmode="numeric"></label>
+      <label class="pole">Cisza przed pierwszym dzwonkiem<select id="ch-wejscie">
+        <option value="0">bez</option><option value="10">10 s</option><option value="20">20 s</option><option value="30">30 s</option><option value="60">1 min</option>
+      </select></label>
+    </div>
+    <label class="pole-wyboru" id="ch-otwarta-pole"><input type="checkbox" id="ch-otwarta"> bez ustalonego czasu — zegar liczy w&nbsp;górę, kończysz sam</label>
+
+    <div id="grupa-modlitwa">
+      <div class="pola">
+        <label class="pole">Twoje słowo (nieobowiązkowe)<input type="text" id="ch-slowo" maxlength="30" autocomplete="off"></label>
+        <label class="pole">Chwila przejścia po dzwonku<select id="ch-przejscie">
+          <option value="0">bez</option><option value="1">1 min</option><option value="2">2 min</option><option value="3">3 min</option>
+        </select></label>
+      </div>
+      <p class="drobny bez-odstepu">Słowo zobaczysz tylko przed pierwszym dzwonkiem. Nikt poza Tobą go nie widzi — zostaje w&nbsp;tej przeglądarce.</p>
+    </div>
+    <div id="grupa-medytacja" hidden>
+      <label class="pole">Cichy dzwonek przypomnienia<select id="ch-co">
+        <option value="0">bez</option><option value="5">co 5 min</option><option value="10">co 10 min</option><option value="15">co 15 min</option>
+      </select></label>
+    </div>
+
+    <details class="en-zrodla" id="instr-modlitwa">
+      <summary>Jak się modlić modlitwą głębi</summary>
+      <p class="drobny">Modlitwa głębi (<i>Centering Prayer</i>) to chrześcijańska modlitwa w&nbsp;ciszy, opisana przez o.&nbsp;Thomasa Keatinga. Nie chodzi w&nbsp;niej o&nbsp;myślenie ani o&nbsp;słowa, tylko o&nbsp;zgodę na obecność i&nbsp;działanie Boga w&nbsp;Tobie. Cztery wskazówki, opowiedziane własnymi słowami:</p>
+      <ol>
+        <li><b>Wybierz słowo</b> — krótkie, najlepiej jedno- lub dwusylabowe, które coś dla Ciebie znaczy. Jest znakiem Twojej intencji, a&nbsp;nie mantrą: nie powtarzasz go bez przerwy i&nbsp;nie zmieniasz w&nbsp;trakcie.</li>
+        <li><b>Usiądź wygodnie i&nbsp;zamknij oczy.</b> Uspokój się chwilę i&nbsp;w&nbsp;myśli, bez wysiłku, wprowadź swoje słowo.</li>
+        <li><b>Gdy zauważysz, że jesteś przy myślach</b> — wspomnieniach, planach, uczuciach, wrażeniach z&nbsp;ciała — wróć do słowa. Bardzo łagodnie, bez złości na siebie. Powroty to zwykła część tej modlitwy.</li>
+        <li><b>Po dzwonku zostań jeszcze kilka minut w&nbsp;ciszy</b> z&nbsp;zamkniętymi oczami, zanim wrócisz do zajęć. Do tego służy chwila przejścia.</li>
+      </ol>
+      <p class="drobny">Zalecany czas to co najmniej 20 minut, dwa razy dziennie. Źródło: <a href="https://www.contemplativeoutreach.org/centering-prayer-method/">Contemplative Outreach — The Method of Centering Prayer</a> (po angielsku).</p>
+    </details>
+    <details class="en-zrodla" id="instr-medytacja" hidden>
+      <summary>Jak medytować z&nbsp;uwagą na oddechu</summary>
+      <p class="drobny">Usiądź stabilnie, z&nbsp;wyprostowanymi plecami, i&nbsp;zwróć uwagę na oddech — tak jak płynie, bez poprawiania go. Gdy uwaga odpłynie do myśli, zauważ to bez oceniania i&nbsp;wróć do oddechu. Właśnie to wracanie jest ćwiczeniem, a&nbsp;nie błędem. Cichy dzwonek co kilka minut może przypominać o&nbsp;powrocie.</p>
+    </details>
+    <p class="drobny">To nie jest terapia ani pomoc medyczna. Jeśli w&nbsp;ciszy wracają trudne przeżycia albo czujesz się gorzej, przerwij i&nbsp;porozmawiaj z&nbsp;kimś zaufanym lub ze specjalistą.</p>
+
+    <div class="akcje">
+      <button type="button" id="ch-nowa" class="przycisk maly">Nowa chwila</button>
+      <button type="button" id="ch-usun" class="przycisk maly ostrozny">Usuń tę chwilę</button>
+    </div>
+  </section>
+
+  <section class="ramka" aria-labelledby="start-tytul">
+    <h2 id="start-tytul">Zaczynamy</h2>
+    <div class="pola">
+      <label class="pole">Głośność dzwonka<select id="glosnosc">
+        <option value="1">cicho</option><option value="2">średnio</option><option value="3">głośno</option>
+      </select></label>
+    </div>
+    <div class="akcje">
+      <button type="button" id="start" class="przycisk glowny duzy">Rozpocznij</button>
+      <button type="button" id="posluchaj" class="przycisk">Posłuchaj dzwonka</button>
+    </div>
+    <p id="ekran" class="drobny"></p>
+    <p class="drobny bez-odstepu">Nie blokuj telefonu: przeglądarka przy zgaszonym ekranie wstrzymuje stronę i&nbsp;dzwonek nie zagra. Ekran w&nbsp;trakcie jest czarny, więc prawie nie świeci. Stuknięcie w&nbsp;ekran pokazuje na chwilę zegar.</p>
+  </section>
+
+  <section class="ramka ramka-biala" aria-labelledby="hist-tytul">
+    <h2 id="hist-tytul">Zapis chwil</h2>
+    <p id="tydzien" class="tydzien-suma"></p>
+    <div id="historia" class="historia" aria-label="Ostatnie chwile"></div>
+    <p id="hist-pusto" class="drobny">Nie ma jeszcze zapisanych chwil.</p>
+    <label class="pole-wyboru"><input type="checkbox" id="pytaj-notatka"> po chwili zapytaj o&nbsp;notatkę</label>
+  </section>
+
+  <section class="ramka" aria-labelledby="dane-tytul">
+    <h2 id="dane-tytul">Dane w tej przeglądarce</h2>
+    <p class="drobny bez-odstepu">Twoje chwile, słowo, zapis i&nbsp;notatki są tylko w&nbsp;tej przeglądarce. Nikt poza Tobą ich nie widzi; po wyczyszczeniu danych przeglądarki znikną.</p>
+    <button type="button" id="usun-wszystko" class="przycisk maly ostrozny">Usuń chwile, zapis i&nbsp;notatki</button>
+  </section>
+
+  <footer class="stopka-narzedzia">Działa w&nbsp;Twojej przeglądarce: bez kont i&nbsp;ciasteczek, nic nie jest wysyłane. Dzwonek powstaje w&nbsp;przeglądarce, bez plików z&nbsp;zewnątrz. Kod: <a href="https://github.com/adkacz/solutor-www/tree/main/narzedzia/nawyki">GitHub</a>.</footer>
+</main>
+
+<div id="sesja" class="sesja" role="dialog" aria-modal="true" aria-labelledby="se-faza" hidden>
+  <p id="se-nazwa" class="se-nazwa"></p>
+  <div class="se-srodek">
+    <p id="se-faza" class="se-faza"></p>
+    <p id="se-tekst" class="se-tekst"></p>
+    <p id="se-zegar" class="se-zegar" role="timer" aria-live="off" hidden></p>
+  </div>
+  <div id="se-po" class="se-po" hidden>
+    <label class="se-notatka" id="se-notatka-pole">Co zostało ze mną (nieobowiązkowe)<textarea id="se-notatka" maxlength="500" rows="4"></textarea></label>
+    <button type="button" id="se-zapisz" class="se-glowny">Zapisz</button>
+    <button type="button" id="se-nie" class="se-cichy">Nie zapisuj tej chwili</button>
+  </div>
+  <button type="button" id="se-koniec" class="se-cichy"></button>
+</div>
+
+<script src="../nawyki.js?v=2"></script>
+<script src="duch.js?v=1"></script>
+</body>
+</html>

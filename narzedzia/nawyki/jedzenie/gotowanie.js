@@ -1,5 +1,5 @@
 /* Asystent nawyków, Jedzenie (dawniej Kuchenny asystent) — woda, sól i czas gotowania kasz, ryżu, soczewicy i makaronu, z minutnikiem dwuetapowym,
-   oraz dziennik dnia: co i ile zjedzono, suma i paski do celów, które wpisał sam użytkownik.
+   oraz dziennik: co i ile zjedzono, suma i paski do celów, które wpisał sam użytkownik.
    Wszystko w przeglądarce (localStorage, własne klucze):
      solutor.gotowanie.v1           ostatni wybór, waga, porcje, zakładka, stan minutnika,
      solutor.gotowanie.profil.v1    dane do szacunku energii — tylko gdy użytkownik zaznaczy „Zapamiętaj”,
@@ -465,7 +465,7 @@
   }
   function zapiszCele() { pisz(KLUCZ_CELE, cele); }
 
-  /* ---------- Dziennik dnia ---------- */
+  /* ---------- Dziennik ---------- */
   function kluczDnia(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function dzis() { return kluczDnia(new Date()); }
   function przesun(klucz, o) { var c = klucz.split('-').map(Number); return kluczDnia(new Date(c[0], c[1] - 1, c[2] + o)); }

@@ -1,5 +1,6 @@
 /* Asystent nawyków, Ruch — prowadzenie treningu seria po serii.
-   Ćwiczenia na powtórzenia (swing, pompki, przysiady), na czas (deska), tabata i własne.
+   Ćwiczenia na powtórzenia (kettlebell: swing, martwy ciąg, przysiad goblet, clean, military press, snatch, wiosłowanie,
+   turkish get-up; pompki, przysiady), na czas (deska), tabata i własne.
    Odpoczynek: „do uspokojenia oddechu” (stoper w górę, kolejna seria na przycisk) albo „co pełną minutę”
    (seria startuje sama co ustalony czas, liczy serie aż do zatrzymania).
    Kalorie = MET × masa × czas pracy; MET z 2024 Adult Compendium of Physical Activities.
@@ -24,12 +25,56 @@
   };
 
   var CWICZENIA = [
-    { id: 'swing', nazwa: 'Swing z odważnikiem', rodzaj: 'powt', ciezar: true, met: 9.8, kod: '02058',
-      opis: 'Ruch z bioder, nie z rąk i pleców. W każdej serii zostaw 2–3 powtórzenia zapasu.',
+    /* Kettlebell: jeden przycisk na górze, pod nim osobne ćwiczenia (grupa 'kb').
+       strony: true — seria to obie ręce po kolei, powtórzenia liczone na stronę, ciężar przerzucony × 2. */
+    { id: 'swing', grupa: 'kb', nazwa: 'Swing', rodzaj: 'powt', ciezar: true, met: 9.8, kod: '02058',
+      opis: 'Swing oburącz. Ruch z bioder, nie z rąk i pleców. W każdej serii zostaw 2–3 powtórzenia zapasu.',
       plan: { g: { serie: 4, powt: 20 }, t: { serie: 2, powt: 15 } }, kg: 16,
       wsk: ['Czekaj na odważnik: cofnij biodra dopiero, gdy przedramiona dotkną ud.',
         'Deska w górze: w szczycie ruchu mocno zepnij pośladki, brzuch i uda.',
         'Luźne barki: ręce to tylko liny, łopatki ściągnięte w dół.'] },
+    { id: 'kb-martwy', grupa: 'kb', nazwa: 'Martwy ciąg', rodzaj: 'powt', ciezar: true, met: 5.0, kod: '02052',
+      opis: 'Odważnik między stopami, ruch z bioder — dobry pierwszy krok przed swingiem.',
+      plan: { g: { serie: 4, powt: 10 }, t: { serie: 2, powt: 8 } }, kg: 24,
+      wsk: ['Biodra w tył, plecy proste, wzrok przed siebie.',
+        'Wstajesz, wypychając podłogę stopami — nie ciągniesz plecami.',
+        'W górze zepnij pośladki, bez odchylania się do tyłu.'] },
+    { id: 'kb-goblet', grupa: 'kb', nazwa: 'Przysiad goblet', rodzaj: 'powt', ciezar: true, met: 5.0, kod: '02052',
+      opis: 'Przysiad z odważnikiem trzymanym oburącz przy klatce.',
+      plan: { g: { serie: 4, powt: 10 }, t: { serie: 2, powt: 8 } }, kg: 16,
+      wsk: ['Na dole łokcie między kolanami.',
+        'Pięty na ziemi, kolana idą w kierunku palców stóp.',
+        'Odważnik blisko klatki, plecy proste.'] },
+    { id: 'kb-clean', grupa: 'kb', nazwa: 'Clean', rodzaj: 'powt', ciezar: true, strony: true, met: 6.0, kod: '02050',
+      opis: 'Zarzut odważnika do pozycji przy barku (rack), jedną ręką. Seria to obie ręce po kolei, powtórzenia liczysz na stronę.',
+      plan: { g: { serie: 4, powt: 6 }, t: { serie: 2, powt: 5 } }, kg: 16,
+      wsk: ['Ruch z bioder jak w swingu, łokieć blisko tułowia.',
+        'Odważnik ma się owinąć wokół dłoni — nie może uderzać w przedramię.',
+        'Przy barku: nadgarstek prosty, łokieć przy żebrach.'] },
+    { id: 'kb-press', grupa: 'kb', nazwa: 'Military Press', rodzaj: 'powt', ciezar: true, strony: true, met: 3.5, kod: '02054',
+      opis: 'Wyciskanie nad głowę z pozycji przy barku, na stojąco, jedną ręką. Powtórzenia liczysz na stronę.',
+      plan: { g: { serie: 4, powt: 5 }, t: { serie: 2, powt: 5 } }, kg: 12,
+      wsk: ['Zepnij pośladki i brzuch — nie odchylaj się do tyłu.',
+        'Nadgarstek prosty, przedramię pionowo pod odważnikiem.',
+        'W górze ręka prosta przy uchu; opuszczaj pod kontrolą.'] },
+    { id: 'kb-snatch', grupa: 'kb', nazwa: 'Snatch', rodzaj: 'powt', ciezar: true, strony: true, met: 6.0, kod: '02050',
+      opis: 'Rwanie: z zamachu jednym ruchem nad głowę, jedną ręką. Najpierw opanuj swing i clean. Powtórzenia liczysz na stronę.',
+      plan: { g: { serie: 4, powt: 6 }, t: { serie: 2, powt: 5 } }, kg: 16,
+      wsk: ['Ruch z bioder, odważnik prowadź blisko ciała.',
+        'W górze wsuń dłoń w uchwyt, żeby odważnik nie uderzał w przedramię.',
+        'Gdy technika siada, kończ serię.'] },
+    { id: 'kb-wioslowanie', grupa: 'kb', nazwa: 'Wiosłowanie', rodzaj: 'powt', ciezar: true, strony: true, met: 3.5, kod: '02054',
+      opis: 'Przyciąganie odważnika w pochyleniu, drugą ręką oparty np. o krzesło. Powtórzenia liczysz na stronę.',
+      plan: { g: { serie: 3, powt: 10 }, t: { serie: 2, powt: 8 } }, kg: 16,
+      wsk: ['Plecy proste, mniej więcej równolegle do podłogi.',
+        'Ciągnij łokciem do biodra, nie do barku.',
+        'Nie skręcaj tułowia.'] },
+    { id: 'kb-getup', grupa: 'kb', nazwa: 'Turkish get-up', rodzaj: 'powt', ciezar: true, strony: true, met: 3.5, kod: '02054',
+      opis: 'Wstawanie z leżenia z odważnikiem nad głową i powrót — powoli, etap po etapie. Zacznij lekko albo bez ciężaru. Powtórzenia liczysz na stronę.',
+      plan: { g: { serie: 3, powt: 2 }, t: { serie: 2, powt: 1 } }, kg: 12,
+      wsk: ['Wzrok na odważniku przez cały czas.',
+        'Ręka z odważnikiem prosta i zablokowana.',
+        'Powoli — każdy etap pod kontrolą.'] },
     { id: 'pompki', nazwa: 'Pompki', rodzaj: 'powt', met: 6.5, kod: '02057',
       opis: 'Pełny zakres ruchu, ciało w jednej linii. Za trudne? Zacznij od pompek z rękami na podwyższeniu.',
       plan: { g: { serie: 4, powt: 10 }, t: { serie: 2, powt: 8 } },
@@ -54,7 +99,8 @@
         'Pełna moc w pracy, w przerwie tylko oddech.',
         'Bez rozgrzewki nie zaczynaj.'] }
   ];
-  var RUCHY_TABATY = ['Przysiady', 'Pajacyki', 'Wspinaczka (mountain climbers)', 'Pompki', 'Burpees', 'Swing z odważnikiem', 'Bieg w miejscu'];
+  var RUCHY_TABATY = ['Przysiady', 'Pajacyki', 'Wspinaczka (mountain climbers)', 'Pompki', 'Burpees', 'Swing (kettlebell)', 'Bieg w miejscu'];
+  var GRUPY = { kb: 'Kettlebell' };
   var WSK_WLASNE = ['Ruch pod kontrolą — zostaw 2–3 powtórzenia zapasu.', 'Oddychaj, nie wstrzymuj oddechu.', 'Gdy technika siada, kończ serię.'];
 
   var LISTA_PRZED = [
@@ -92,7 +138,7 @@
   }
 
   /* ---------- Ustawienia i historia ---------- */
-  var ust = { cw: 'swing', masa: '', plany: {}, kg: {}, odp: {}, interwal: {}, tydzien: ['g', 't', 'g', 't', 'g', 'g', 't'],
+  var ust = { cw: 'swing', kb: 'swing', masa: '', plany: {}, kg: {}, odp: {}, interwal: {}, tydzien: ['g', 't', 'g', 't', 'g', 'g', 't'],
     tabata: { praca: 20, przerwa: 10, rundy: 8, ruch: 'Przysiady' }, wlasne: [], lista: { d: '', z: [] } };
   var historia = [];
   var typDnia = 'g';
@@ -102,13 +148,14 @@
     if (z && typeof z === 'object') {
       ['plany', 'kg', 'odp', 'interwal'].forEach(function (k) { if (z[k] && typeof z[k] === 'object') ust[k] = z[k]; });
       if (typeof z.cw === 'string') ust.cw = z.cw;
+      if (typeof z.kb === 'string') ust.kb = z.kb;
       if (typeof z.masa === 'string' && calk(z.masa, 30, 300) !== null) ust.masa = z.masa;
       if (Array.isArray(z.tydzien) && z.tydzien.length === 7) ust.tydzien = z.tydzien.map(function (x) { return x === 't' || x === 'w' ? x : 'g'; });
       if (z.tabata && typeof z.tabata === 'object') {
         ust.tabata.praca = calk(z.tabata.praca, 5, 120) || 20;
         ust.tabata.przerwa = calk(z.tabata.przerwa, 5, 120) || 10;
         ust.tabata.rundy = calk(z.tabata.rundy, 1, 30) || 8;
-        if (typeof z.tabata.ruch === 'string') ust.tabata.ruch = z.tabata.ruch;
+        if (typeof z.tabata.ruch === 'string') ust.tabata.ruch = z.tabata.ruch === 'Swing z odważnikiem' ? 'Swing (kettlebell)' : z.tabata.ruch;
       }
       if (Array.isArray(z.wlasne)) ust.wlasne = z.wlasne.filter(function (w) {
         return w && typeof w.id === 'string' && typeof w.nazwa === 'string' && (w.rodzaj === 'powt' || w.rodzaj === 'czas') && INTENSYWNOSC[w.int];
@@ -147,14 +194,34 @@
 
   /* ---------- Rysowanie ustawień ---------- */
   function rysujCwiczenia() {
-    var box = $('cw-lista'); box.textContent = '';
+    var box = $('cw-lista'), pod = $('cw-pod'), biez = biezace(), byly = {};
+    box.textContent = ''; pod.textContent = '';
+    function przycisk(tekst, wcisniety, akcja) {
+      var b = el('button', '', tekst); b.type = 'button';
+      b.setAttribute('aria-pressed', String(wcisniety));
+      b.addEventListener('click', akcja);
+      return b;
+    }
     wszystkie().forEach(function (c) {
-      var b = el('button', '', c.nazwa); b.type = 'button';
-      b.setAttribute('aria-pressed', String(c.id === ust.cw));
-      b.addEventListener('click', function () { ust.cw = c.id; zapiszUst(); rysujUstawienia(); });
-      box.appendChild(b);
+      if (!c.grupa) {
+        box.appendChild(przycisk(c.nazwa, c.id === ust.cw, function () { ust.cw = c.id; zapiszUst(); rysujUstawienia(); }));
+        return;
+      }
+      if (!byly[c.grupa]) {   // grupa: jeden przycisk w miejscu pierwszego ćwiczenia, otwiera ostatnio wybrane z grupy
+        byly[c.grupa] = true;
+        box.appendChild(przycisk(GRUPY[c.grupa], biez.grupa === c.grupa, function () {
+          var ost = cwiczenie(ust[c.grupa]);
+          ust.cw = ost.grupa === c.grupa ? ost.id : c.id; zapiszUst(); rysujUstawienia();
+        }));
+      }
+      if (biez.grupa === c.grupa) pod.appendChild(przycisk(c.nazwa, c.id === ust.cw, function () {
+        ust.cw = c.id; ust[c.grupa] = c.id; zapiszUst(); rysujUstawienia();
+      }));
     });
+    pod.hidden = !biez.grupa;
+    if (biez.grupa) pod.setAttribute('aria-label', 'Ćwiczenia: ' + GRUPY[biez.grupa]);
   }
+  function nazwaPelna(c) { return c.grupa ? GRUPY[c.grupa] + ': ' + c.nazwa : c.nazwa; }
 
   function rysujUstawienia() {
     var c = biezace();
@@ -179,6 +246,7 @@
       $('pl-powt-pole').hidden = c.rodzaj !== 'powt';
       $('pl-czas-pole').hidden = c.rodzaj !== 'czas';
       $('pl-kg-pole').hidden = !c.ciezar;
+      $('pl-powt-pole').firstChild.textContent = c.strony ? 'Powtórzeń na stronę' : 'Powtórzeń w serii';
       if (c.ciezar) $('pl-kg').value = kg(c);
       var o = odpoczynek(c);
       document.querySelector('input[name="odp"][value="' + o + '"]').checked = true;
@@ -237,10 +305,14 @@
       var rowne = s.every(function (y) { return y.p === s[0].p; });
       txt = s.length ? (rowne ? s.length + ' × ' + s[0].p : s.map(function (y) { return y.p; }).join(' + ')) : 'bez serii';
     }
-    return txt + (x.kg ? ' · ' + przecinek(x.kg) + ' kg' : '') + (x.tryb === 'minuta' ? ' · co ' + x.interwal + ' s' : '');
+    return txt + (x.st === 2 ? ' na stronę' : '') + (x.kg ? ' · ' + przecinek(x.kg) + ' kg' : '') + (x.tryb === 'minuta' ? ' · co ' + x.interwal + ' s' : '');
   }
   function powtorzenia(x) { return (x.serie || []).reduce(function (a, y) { return a + (y.p || 0); }, 0); }
-  function tonaz(x) { return x.kg ? powtorzenia(x) * x.kg : 0; }
+  function tonaz(x) { return x.kg ? powtorzenia(x) * x.kg * (x.st || 1) : 0; }
+  function nazwaWpisu(x) {   // dawne wpisy („Swing z odważnikiem”) pokazujemy pod obecną nazwą ćwiczenia
+    var c = wszystkie().filter(function (y) { return y.id === x.cw; })[0];
+    return c ? nazwaPelna(c) : x.n;
+  }
 
   function seriaDni() {
     var dni = {};
@@ -262,7 +334,7 @@
     tr.forEach(function (x) {
       if (x.kcal === null || x.kcal === undefined) bezKcal = true; else sumaKcal += x.kcal;
       sumaT += tonaz(x);
-      var k = x.r === 'tabata' ? 'Tabata' : x.n;
+      var k = x.r === 'tabata' ? 'Tabata' : nazwaWpisu(x);
       poCw[k] = poCw[k] || { powt: 0, s: 0, r: x.r };
       poCw[k].powt += powtorzenia(x);
       poCw[k].s += x.praca || 0;
@@ -289,7 +361,7 @@
       var dz = x.d === dzis() ? 'dziś' : x.d === przesun(dzis(), -1) ? 'wczoraj' : x.d.slice(8, 10) + '.' + x.d.slice(5, 7);
       li.appendChild(el('span', 'dz-godz', dz + ' ' + (x.h || '')));
       var o = el('span', 'dz-opis');
-      o.appendChild(el('span', 'dz-nazwa', x.odpusc ? 'Odpoczynek' : (x.r === 'tabata' ? 'Tabata' : x.n) + (x.przerwany ? ' · przerwany' : '')));
+      o.appendChild(el('span', 'dz-nazwa', x.odpusc ? 'Odpoczynek' : (x.r === 'tabata' ? 'Tabata' : nazwaWpisu(x)) + (x.przerwany ? ' · przerwany' : '')));
       o.appendChild(el('small', '', opisWpisu(x)));
       li.appendChild(o);
       li.appendChild(el('b', '', x.odpusc ? '' : x.kcal === null || x.kcal === undefined ? '—' : 'ok. ' + Math.round(x.kcal) + ' kcal'));
@@ -354,7 +426,7 @@
   function startTreningu() {
     zapewnijDzwiek();
     var c = biezace(), teraz = Date.now(), p = c.rodzaj === 'tabata' ? null : plan(c, typDnia);
-    tr = { cw: c.id, n: c.nazwa, r: c.rodzaj, met: c.met, kod: c.kod, typ: typDnia, start: teraz, fazaOd: teraz, serie: [], wsk: c.wsk };
+    tr = { cw: c.id, n: nazwaPelna(c), r: c.rodzaj, st: c.strony ? 2 : 1, met: c.met, kod: c.kod, typ: typDnia, start: teraz, fazaOd: teraz, serie: [], wsk: c.wsk };
     if (c.rodzaj === 'tabata') {
       tr.tryb = 'tabata'; tr.faza = 'tabata';
       tr.plan = { praca: ust.tabata.praca, przerwa: ust.tabata.przerwa, rundy: ust.tabata.rundy };
@@ -449,7 +521,7 @@
       tr.serie.forEach(function (x) { praca += x.s; powt += x.p || 0; });
       if (tr.faza === 'praca') praca += (teraz - tr.fazaOd) / 1000;   // trwająca seria liczy się do kalorii na żywo
     }
-    return { praca: praca, powt: powt, rundy: rundy, kcal: kcal(tr.met, praca, m), tonaz: tr.kg ? powt * tr.kg : 0, calosc: Math.max(0, calosc) };
+    return { praca: praca, powt: powt, rundy: rundy, kcal: kcal(tr.met, praca, m), tonaz: tr.kg ? powt * tr.kg * (tr.st || 1) : 0, calosc: Math.max(0, calosc) };
   }
 
   function zakonczTrening(przerwany, teraz) {
@@ -467,10 +539,10 @@
         met: tr.met, kod: tr.kod, praca: Math.round(l.praca), calosc: Math.round(l.calosc),
         kcal: l.kcal === null ? null : Math.round(l.kcal * 10) / 10, przerwany: !!przerwany };
       if (tr.tryb === 'tabata') { wpis.plan = tr.plan; wpis.ruch = tr.ruch; wpis.rundy = l.rundy; }
-      else { wpis.serie = tr.serie; wpis.kg = tr.kg; if (tr.tryb === 'minuta') wpis.interwal = tr.interwal; }
+      else { wpis.serie = tr.serie; wpis.kg = tr.kg; if (tr.st === 2) wpis.st = 2; if (tr.tryb === 'minuta') wpis.interwal = tr.interwal; }
       historia.push(wpis); zapiszHist();
     }
-    podsumowanie = { l: l, przerwany: przerwany, zapisany: !!wpis, n: tr.tryb === 'tabata' ? 'Tabata · ' + tr.ruch : tr.n, r: tr.r, kg: tr.kg, serie: tr.serie.length };
+    podsumowanie = { l: l, przerwany: przerwany, zapisany: !!wpis, n: tr.tryb === 'tabata' ? 'Tabata · ' + tr.ruch : tr.n, r: tr.r, kg: tr.kg, st: tr.st, serie: tr.serie.length };
     tr = null; zapiszTr();
     clearInterval(tykanie); puscEkran();
     rysujPodsumowanie(); rysujHistorie();
@@ -482,10 +554,10 @@
     document.title = 'Ruch — Asystent nawyków — Solutor';
   }
 
-  function licznikiHTML(l, kgOk) {
+  function licznikiHTML(l, kgOk, st) {
     var box = $('tr-liczniki'); box.textContent = '';
     function poz(e, w) { var d = el('div'); d.appendChild(el('span', '', e)); d.appendChild(el('b', '', w)); box.appendChild(d); }
-    if (l.powt || kgOk) poz('Powtórzenia', String(l.powt));
+    if (l.powt || kgOk) poz(st === 2 ? 'Powt. na stronę' : 'Powtórzenia', String(l.powt));
     if (kgOk) poz('Ciężar', przecinek(Math.round(l.tonaz)) + ' kg');
     poz('Kalorie', l.kcal === null ? 'podaj masę' : 'ok. ' + Math.round(l.kcal));
     poz('Czas', mmss(l.calosc));
@@ -553,8 +625,9 @@
     k.hidden = !koniec;
     $('tr-powt').hidden = !(tr.r === 'powt' && tr.faza === 'praca');
     $('tr-powt-liczba').textContent = tr.powtTeraz;
+    $('tr-powt-opis').textContent = tr.st === 2 ? 'powt. na stronę' : 'powt. w tej serii';
     $('trening').classList.toggle('spokoj', ciemny);
-    licznikiHTML(l, !!tr.kg);
+    licznikiHTML(l, !!tr.kg, tr.st);
     document.title = zegar + ' · ' + faza + ' · Ruch';
   }
 
@@ -572,7 +645,7 @@
     $('tr-glowny').hidden = false; $('tr-glowny').textContent = 'Zamknij';
     $('tr-drugi').hidden = true; $('tr-koniec').hidden = true; $('tr-powt').hidden = true;
     $('trening').classList.add('spokoj');
-    licznikiHTML(l, !!p.kg);
+    licznikiHTML(l, !!p.kg, p.st);
     document.title = 'Koniec treningu · Ruch';
   }
 

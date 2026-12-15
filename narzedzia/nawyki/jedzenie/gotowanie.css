@@ -93,7 +93,7 @@ input[type="range"] { width: 100%; accent-color: var(--ok); margin: 4px 0 8px; m
 .zakladki button:hover { color: var(--ink); }
 .zakladki button:focus-visible { outline: 3px solid var(--ember); outline-offset: -3px; }
 
-/* Dziennik dnia */
+/* Dziennik */
 .dz-gora { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
 .dz-gora h2 { margin: 0; text-align: center; flex: 1; }
 .dz-gora .przycisk { font-size: 20px; min-width: 44px; min-height: 44px; }

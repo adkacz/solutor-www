@@ -1,0 +1,52 @@
+/* Asystent nawyków, Duch. Ekran chwili: czarny, przygaszony tekst, bez zegara (pokazuje się po stuknięciu). */
+[hidden] { display: none !important; }
+.podpowiedz { margin: 12px 0; font-size: 14px; background: var(--ember-soft); border-left: 4px solid var(--ember); padding: 10px 12px; border-radius: 6px; }
+.bez-odstepu { margin-top: 0; }
+.kategorie { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.kategorie button { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel);
+  font: 600 15px var(--font-body); color: var(--ink); cursor: pointer; min-height: 44px; }
+.kategorie button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.kategorie button:hover { border-color: var(--steel); }
+.wybor { border: 0; padding: 0; margin: 12px 0; }
+.wybor legend { padding: 0; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.wybor .pole-wyboru { display: flex; gap: 8px; align-items: center; margin: 4px 0; }
+.wybor input[type="radio"] { width: 20px; height: 20px; accent-color: var(--ink); flex: none; }
+#ch-otwarta-pole, .ramka > .pole-wyboru { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0; }
+#ch-otwarta, #pytaj-notatka { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+.przycisk.duzy { min-height: 60px; font-size: 19px; }
+.en-zrodla { margin: 10px 0; }
+.en-zrodla summary { cursor: pointer; font-weight: 700; color: var(--ink); min-height: 32px; }
+.en-zrodla ol { padding-left: 20px; font-size: 14px; }
+.en-zrodla li { margin: 6px 0; }
+.tydzien-suma { margin: 0 0 10px; font-size: 16px; color: var(--ink); }
+.hi-dzien { margin: 14px 0 4px; font-size: 14px; font-weight: 700; color: var(--steel); text-transform: none; }
+.hi-wpisy { list-style: none; padding: 0; margin: 0; }
+.hi-wpisy li { padding: 8px 0; border-top: 1px solid var(--line); }
+.hi-gora { display: flex; gap: 10px; align-items: center; }
+.hi-godz { font-family: var(--font-mono); font-size: 13px; color: var(--steel); flex: none; }
+.hi-opis { flex: 1; min-width: 0; color: var(--ink); }
+.hi-usun { flex: none; }
+.hi-notatka { margin: 6px 0 0 52px; font-size: 14px; color: var(--steel); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* ---------- Ekran chwili ---------- */
+body.sesja-trwa { overflow: hidden; }
+.sesja { position: fixed; inset: 0; z-index: 50; background: #000; color: #6E6E6E; display: flex; flex-direction: column;
+  align-items: center; padding: 18px 16px 28px; overflow-y: auto; text-align: center; cursor: default; }
+.se-nazwa { margin: 0; font-size: 15px; color: #4A4A4A; }
+.se-srodek { margin: auto 0; max-width: 560px; }
+.se-faza { margin: 0; font-size: clamp(22px, 6vw, 30px); font-weight: 600; letter-spacing: .04em; color: #7A7A7A; }
+.se-tekst { margin: 12px 0 0; font-size: 18px; line-height: 1.5; color: #6E6E6E; }
+.se-zegar { margin: 18px 0 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: clamp(28px, 9vw, 44px); color: #8A8A8A; }
+.se-cichy { min-height: 52px; padding: 8px 20px; border: 1px solid #2E2E2E; border-radius: 999px; background: transparent; color: #6E6E6E;
+  font: 600 16px var(--font-body); cursor: pointer; }
+.se-po { width: 100%; max-width: 560px; display: flex; flex-direction: column; gap: 12px; margin-bottom: auto; }
+.se-notatka { display: flex; flex-direction: column; gap: 6px; text-align: left; font-size: 15px; color: #B8B8B8; }
+.se-notatka textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #3A3A3A; border-radius: 12px;
+  background: #111; color: #E6E6E6; font: 16px/1.5 var(--font-body); resize: vertical; }
+.se-glowny { min-height: 60px; border: 0; border-radius: 16px; background: #D9D9D9; color: #111; font: 700 19px var(--font-body); cursor: pointer; }
+.sesja.po { color: #B8B8B8; }
+.sesja.po .se-srodek { margin: auto 0 24px; }
+.sesja.po .se-faza { color: #D0D0D0; }
+.sesja.po .se-tekst { color: #B8B8B8; }
+.sesja.po .se-cichy { border-color: #5A5A5A; color: #C8C8C8; }
+.se-cichy:focus-visible, .se-glowny:focus-visible, .se-notatka textarea:focus-visible { outline: 3px solid #6F8FB8; outline-offset: 3px; }

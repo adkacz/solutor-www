@@ -6,10 +6,10 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Ruch — Asystent nawyków — Solutor</title>
-<meta name="description" content="Prowadzenie treningu seria po serii: swing z odważnikiem, pompki, przysiady, deska, tabata i własne ćwiczenia. Odpoczynek do uspokojenia oddechu albo co pełną minutę, liczniki powtórzeń, tonażu i szacunek kalorii. Działa w przeglądarce, bez kont.">
+<meta name="description" content="Prowadzenie treningu seria po serii: kettlebell (swing, martwy ciąg, przysiad goblet, clean, military press, snatch, wiosłowanie, turkish get-up), pompki, przysiady, deska, tabata i własne ćwiczenia. Odpoczynek do uspokojenia oddechu albo co pełną minutę, liczniki powtórzeń, tonażu i szacunek kalorii. Działa w przeglądarce, bez kont.">
 <link rel="stylesheet" href="../../wspolne.css">
 <link rel="stylesheet" href="../nawyki.css?v=1">
-<link rel="stylesheet" href="ruch.css?v=1">
+<link rel="stylesheet" href="ruch.css?v=2">
 </head>
 <body data-obszar="ruch">
 
@@ -23,6 +23,7 @@
   <section class="ramka ramka-biala" aria-labelledby="cw-tytul">
     <h2 id="cw-tytul">Ćwiczenie</h2>
     <div id="cw-lista" class="kategorie" role="group" aria-label="Ćwiczenie"></div>
+    <div id="cw-pod" class="kategorie pod" role="group" hidden></div>
     <p id="cw-opis" class="drobny"></p>
 
     <div id="grupa-dzien">
@@ -111,7 +112,9 @@
       <summary>Skąd szacunek kalorii</summary>
       <ul>
         <li><b>Kalorie</b> = MET × masa ciała (kg) × czas pracy (godziny). MET to krotność wydatku energii w&nbsp;spoczynku, z&nbsp;tabel <i>2024 Adult Compendium of Physical Activities</i> (Herrmann i&nbsp;in., <i>Journal of Sport and Health Science</i>, 2024). Liczy się tylko czas serii; przy tabacie — cały blok rund.</li>
-        <li><b>Wartości:</b> swing z&nbsp;odważnikiem 9,8 (kod 02058) · pompki i&nbsp;przysiady bez obciążenia, wysoka intensywność 6,5 (02057) · deska 2,8 (02024) · tabata 11,0 (02214) · własne ćwiczenia: lekka 2,8 (02024), umiarkowana 3,8 (02022), intensywna 7,5 (02020).</li>
+        <li><b>Kettlebell poza swingiem.</b> Compendium ma osobną wartość tylko dla swingu. Pozostałe ćwiczenia przypisaliśmy do ogólnych pozycji treningu z&nbsp;ciężarem: martwy ciąg i&nbsp;przysiad — „przysiady, martwy ciąg” (02052), clean i&nbsp;snatch jako ruchy dynamiczne — „trening siłowy, intensywny” (02050), ćwiczenia wolne — „trening siłowy, różne ćwiczenia” (02054). To przybliżenie, nie pomiar.</li>
+        <li><b>Ćwiczenia jednorącz</b> (clean, military press, snatch, wiosłowanie, turkish get-up): seria to obie ręce po kolei, powtórzenia liczysz na stronę, a&nbsp;przerzucony ciężar liczy się z&nbsp;obu stron.</li>
+        <li><b>Wartości:</b> kettlebell: swing 9,8 (kod 02058), martwy ciąg i&nbsp;przysiad goblet 5,0 (02052), clean i&nbsp;snatch 6,0 (02050), military press, wiosłowanie i&nbsp;turkish get-up 3,5 (02054) · pompki i&nbsp;przysiady bez obciążenia, wysoka intensywność 6,5 (02057) · deska 2,8 (02024) · tabata 11,0 (02214) · własne ćwiczenia: lekka 2,8 (02024), umiarkowana 3,8 (02022), intensywna 7,5 (02020).</li>
         <li><b>Dokładność.</b> To przeciętne wartości dla dorosłych w&nbsp;wieku 19–59 lat; Twój wydatek zależy od tempa, techniki i&nbsp;kondycji. Traktuj wynik jako rząd wielkości.</li>
         <li><b>W&nbsp;Jedzeniu</b> szacunek pojawia się obok zjedzonych kalorii tylko jako informacja — narzędzie niczego nie odejmuje. Szacunek dziennej energii (PAL) obejmuje już Twoją zwykłą aktywność.</li>
       </ul>
@@ -139,7 +142,7 @@
   <p id="tr-podpowiedz" class="tr-podpowiedz"></p>
   <div id="tr-powt" class="tr-powt" hidden>
     <button type="button" id="tr-minus" class="tr-maly" aria-label="Jedno powtórzenie mniej">−</button>
-    <span><b id="tr-powt-liczba">20</b> powt. w&nbsp;tej serii</span>
+    <span><b id="tr-powt-liczba">20</b> <span id="tr-powt-opis">powt. w&nbsp;tej serii</span></span>
     <button type="button" id="tr-plus" class="tr-maly" aria-label="Jedno powtórzenie więcej">+</button>
   </div>
   <button type="button" id="tr-glowny" class="tr-glowny"></button>
@@ -150,6 +153,6 @@
 </div>
 
 <script src="../nawyki.js?v=2"></script>
-<script src="ruch.js?v=1"></script>
+<script src="ruch.js?v=2"></script>
 </body>
 </html>

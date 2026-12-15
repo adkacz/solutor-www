@@ -1,4 +1,4 @@
-/* Kuchenny asystent — woda, sól i czas gotowania kasz, ryżu, soczewicy i makaronu, z minutnikiem dwuetapowym,
+/* Asystent nawyków, Jedzenie (dawniej Kuchenny asystent) — woda, sól i czas gotowania kasz, ryżu, soczewicy i makaronu, z minutnikiem dwuetapowym,
    oraz dziennik dnia: co i ile zjedzono, suma i paski do celów, które wpisał sam użytkownik.
    Wszystko w przeglądarce (localStorage, własne klucze):
      solutor.gotowanie.v1           ostatni wybór, waga, porcje, zakładka, stan minutnika,
@@ -24,6 +24,7 @@
   var KLUCZ_WLASNE = 'solutor.gotowanie.wlasne.v1';
   var KLUCZ_CELE = 'solutor.gotowanie.cele.v1';
   var KLUCZ_MIARY = 'solutor.gotowanie.miary.v1';
+  var KLUCZ_RUCH = 'solutor.ruch.historia.v1';   // tylko odczyt: treningi z obszaru Ruch
   var DNI_PAMIECI = 30;
   var G_SOLI_NA_LYZECZKE = 6;          // płaska łyżeczka soli ≈ 6 g
   var ALARM_CO_MS = 4000, ALARM_ILE = 15;
@@ -528,6 +529,27 @@
     return d;
   }
 
+  /* Ruch tego dnia — sama informacja obok jedzenia, jak prędkościomierz: nic nie jest odejmowane ani oceniane. */
+  function rysujRuch(k) {
+    var h = czytaj(KLUCZ_RUCH), box = $('dz-ruch');
+    var tr = (Array.isArray(h) ? h : []).filter(function (x) { return x && x.d === k && !x.odpusc; });
+    box.textContent = '';
+    box.hidden = !tr.length;
+    if (!tr.length) return;
+    var kcal = 0, bez = false;
+    tr.forEach(function (x) { if (typeof x.kcal === 'number') kcal += x.kcal; else bez = true; });
+    var g = document.createElement('div'); g.className = 'dz-wiersz-gora';
+    var e = document.createElement('span'); e.className = 'kafel-etykieta'; e.textContent = 'Ruch';
+    var b = document.createElement('b'); b.textContent = 'ok. ' + Math.round(kcal) + ' kcal';
+    var a = document.createElement('a'); a.href = '../ruch/'; a.className = 'dz-cel';
+    a.textContent = tr.map(function (x) { return x.r === 'tabata' ? 'Tabata' : x.n; }).filter(function (n, i, t) { return t.indexOf(n) === i; }).join(', ');
+    g.appendChild(e); g.appendChild(b); g.appendChild(a);
+    var p = document.createElement('p'); p.className = 'drobny';
+    p.textContent = 'Szacunek wysiłku z treningów (Compendium of Physical Activities), pokazany obok — narzędzie niczego nie odejmuje od zjedzonego. ' +
+      'Szacunek dziennej energii ze wzoru obejmuje już Twoją zwykłą aktywność.' + (bez ? ' Część treningów bez podanej masy ciała nie ma szacunku.' : '');
+    box.appendChild(g); box.appendChild(p);
+  }
+
   function rysujDziennik() {
     var k = dzien(), wpisy = dziennik[k] || [], d = new Date(k + 'T12:00:00');
     var nazwa = d.toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -547,6 +569,7 @@
     if (su.bezBl.length) uw.push('Bez danych o błonniku: ' + su.bezBl.join(', ') + '.');
     $('dz-uwaga').textContent = uw.join(' ');
     $('dz-uwaga').hidden = !uw.length;
+    rysujRuch(k);
 
     var lista = $('dz-wpisy'); lista.textContent = '';
     wpisy.forEach(function (x, i) {
@@ -796,7 +819,7 @@
     $('start').textContent = biegnie() ? 'Pauza' : (mt.ruszony && r > 0 ? 'Wznów' : 'Start');
     document.querySelector('.minutnik').classList.toggle('biegnie', biegnie());
     $('pomin').hidden = !(mt.etap === 'gotowanie' && p.odst > 0);
-    document.title = biegnie() ? mmss(r) + ' · Kuchenny asystent' : 'Kuchenny asystent — Solutor';
+    document.title = biegnie() ? mmss(r) + ' · Jedzenie' : 'Jedzenie — Asystent nawyków — Solutor';
   }
 
   function tik() {

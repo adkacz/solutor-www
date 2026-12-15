@@ -1,0 +1,5 @@
+/* Asystent nawyków — wspólne dla obszarów: pasek przełączania Jedzenie · Ruch. */
+.obszary { display: flex; gap: 6px; margin: 4px 0 14px; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; width: fit-content; max-width: 100%; }
+.obszary a { padding: 8px 18px; border-radius: 999px; font-weight: 700; color: var(--ink); text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
+.obszary a:hover { background: var(--bg); }
+.obszary a[aria-current="page"] { background: var(--ink); color: #fff; }

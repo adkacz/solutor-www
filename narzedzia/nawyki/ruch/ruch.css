@@ -1,0 +1,73 @@
+/* Asystent nawyków, Ruch. Ekran treningu: ciemny, wysoki kontrast, duże przyciski (spocona dłoń, telefon na podłodze). */
+[hidden] { display: none !important; }
+.podpowiedz { margin: 12px 0; font-size: 14px; background: var(--ember-soft); border-left: 4px solid var(--ember); padding: 10px 12px; border-radius: 6px; }
+.podpowiedz p { margin: 0 0 8px; }
+.bez-odstepu { margin-top: 0; }
+.kategorie { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.kategorie button { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel);
+  font: 600 15px var(--font-body); color: var(--ink); cursor: pointer; min-height: 44px; }
+.kategorie button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.kategorie button:hover { border-color: var(--steel); }
+.dzien-gora { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0; }
+.przelacznik { display: flex; gap: 6px; flex-wrap: wrap; }
+.przelacznik .przycisk[aria-pressed="true"] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.plec { border: 0; padding: 0; margin: 12px 0; }
+.plec legend { padding: 0; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--ink); }
+.plec .pole-wyboru { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; }
+.plec input[type="radio"] { width: 20px; height: 20px; accent-color: var(--ok); flex: none; margin-top: 2px; }
+.masa-pole { max-width: 340px; margin-top: 8px; }
+.lista-przed .pole-wyboru { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; font-size: 15px; }
+.lista-przed input[type="checkbox"] { width: 22px; height: 22px; flex: none; margin-top: 1px; }
+.przycisk.duzy { min-height: 60px; font-size: 20px; }
+#boli { margin-top: 6px; }
+.statystyki { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.kafel { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--bg); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.kafel b { font-size: clamp(18px, 4.5vw, 24px); line-height: 1.15; color: var(--ink); overflow-wrap: anywhere; }
+.kafel-etykieta { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--steel); }
+.kafel-pod { font-size: 13px; color: var(--steel); }
+.dz-wpisy { list-style: none; padding: 0; margin: 0; }
+.dz-wpisy li { display: grid; grid-template-columns: 92px 1fr auto auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+.dz-godz { font-family: var(--font-mono); font-size: 13px; color: var(--steel); }
+.dz-nazwa { display: block; font-weight: 600; color: var(--ink); }
+.dz-opis small { display: block; color: var(--steel); }
+.dz-wpisy b { color: var(--ink); white-space: nowrap; }
+.tydzien { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.en-zrodla { margin: 10px 0; }
+.en-zrodla summary { cursor: pointer; font-weight: 700; color: var(--ink); min-height: 32px; }
+.en-zrodla ul { padding-left: 18px; font-size: 14px; }
+.en-zrodla li { margin: 6px 0; }
+
+/* ---------- Ekran treningu ---------- */
+body.trening-trwa { overflow: hidden; }
+.trening { position: fixed; inset: 0; z-index: 50; background: #0E1A12; color: #fff; display: flex; flex-direction: column;
+  align-items: center; gap: 10px; padding: 18px 16px 24px; overflow-y: auto; text-align: center; }
+.trening.spokoj { background: #101820; }
+.tr-gora { width: 100%; max-width: 640px; display: flex; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 17px; }
+.tr-cw { text-align: left; }
+.tr-seria { color: #FFD27A; white-space: nowrap; }
+.tr-faza { margin-top: 2vh; font-size: clamp(22px, 6vw, 34px); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #7CE0A6; }
+.trening.spokoj .tr-faza { color: #9CC7FF; }
+.tr-zegar { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 700; font-size: clamp(72px, 26vw, 150px); line-height: 1; }
+.tr-podpowiedz { margin: 0; max-width: 560px; font-size: 18px; color: #E6EEF2; }
+.tr-powt { display: flex; align-items: center; gap: 18px; font-size: 18px; }
+.tr-powt b { font-size: 26px; }
+.tr-maly { width: 64px; height: 64px; border-radius: 50%; border: 2px solid #fff; background: transparent; color: #fff; font-size: 32px; font-weight: 700; cursor: pointer; }
+.tr-glowny { width: 100%; max-width: 560px; min-height: 96px; border: 0; border-radius: 20px; background: #FFD27A; color: #111;
+  font: 800 clamp(20px, 5.5vw, 26px) var(--font-body); cursor: pointer; padding: 10px 16px; }
+.tr-glowny:active { transform: scale(.98); }
+.tr-drugi { width: 100%; max-width: 560px; min-height: 64px; border: 2px solid #fff; border-radius: 16px; background: transparent; color: #fff;
+  font: 700 19px var(--font-body); cursor: pointer; }
+.tr-wskazowka { margin: 4px 0 0; max-width: 560px; min-height: 3em; font-size: 17px; color: #FFD27A; }
+.tr-liczniki { width: 100%; max-width: 560px; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; margin-top: auto; }
+.tr-liczniki div { border: 1px solid #2C3E48; border-radius: 12px; padding: 8px; }
+.tr-liczniki span { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #A9BBC4; }
+.tr-liczniki b { font-size: 22px; }
+.tr-koniec { margin-top: 8px; min-height: 52px; padding: 8px 18px; border: 1px solid #5A6F7A; border-radius: 999px; background: transparent; color: #D8E2E7;
+  font: 600 16px var(--font-body); cursor: pointer; }
+.tr-glowny:focus-visible, .tr-drugi:focus-visible, .tr-koniec:focus-visible, .tr-maly:focus-visible { outline: 3px solid #9CC7FF; outline-offset: 3px; }
+
+@media (max-width: 560px) {
+  .dz-wpisy li { grid-template-columns: 1fr auto; }
+  .dz-wpisy .dz-godz { grid-column: 1 / -1; }
+  .dz-wpisy .dz-opis { grid-column: 1; }
+}

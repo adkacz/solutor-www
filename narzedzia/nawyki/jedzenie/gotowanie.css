@@ -164,3 +164,7 @@ input[type="range"] { width: 100%; accent-color: var(--ok); margin: 4px 0 8px; m
   .kafel.czas { grid-column: 1 / -1; }
   .naglowek-produktu { flex-wrap: wrap; }
 }
+
+/* Ruch tego dnia (z obszaru Ruch) — informacja obok sumy, bez paska i bez odejmowania */
+.dz-ruch { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.dz-ruch .drobny { margin: 4px 0 0; }

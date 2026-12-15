@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Ruch — Asystent nawyków — Solutor</title>
+<meta name="description" content="Prowadzenie treningu seria po serii: swing z odważnikiem, pompki, przysiady, deska, tabata i własne ćwiczenia. Odpoczynek do uspokojenia oddechu albo co pełną minutę, liczniki powtórzeń, tonażu i szacunek kalorii. Działa w przeglądarce, bez kont.">
+<link rel="stylesheet" href="../../wspolne.css">
+<link rel="stylesheet" href="../nawyki.css?v=1">
+<link rel="stylesheet" href="ruch.css?v=1">
+</head>
+<body data-obszar="ruch">
+
+<main class="karta">
+  <nav class="okruszki" aria-label="Ścieżka"><a href="../../../">Solutor.pl</a> › <a href="../../">Narzędzia</a></nav>
+  <h1>Asystent nawyków</h1>
+  <nav class="obszary" aria-label="Obszar"><a href="../jedzenie/">Jedzenie</a><a href="./" aria-current="page">Ruch</a></nav>
+  <p class="podtytul">Trening seria po serii, z&nbsp;zapasem sił zamiast do upadku. Ty decydujesz, kiedy kolejna seria — albo ustawiasz rytm co pełną minutę. Liczniki powtórzeń, przerzuconego ciężaru i&nbsp;szacunek kalorii.</p>
+  <noscript><p class="podpowiedz">To narzędzie działa w&nbsp;Twojej przeglądarce i&nbsp;wymaga włączonego JavaScriptu.</p></noscript>
+
+  <section class="ramka ramka-biala" aria-labelledby="cw-tytul">
+    <h2 id="cw-tytul">Ćwiczenie</h2>
+    <div id="cw-lista" class="kategorie" role="group" aria-label="Ćwiczenie"></div>
+    <p id="cw-opis" class="drobny"></p>
+
+    <div id="grupa-dzien">
+      <div class="dzien-gora">
+        <div id="typ-dnia" class="przelacznik" role="group" aria-label="Rodzaj dnia">
+          <button type="button" class="przycisk" data-typ="g">Dzień główny</button>
+          <button type="button" class="przycisk" data-typ="t">Dzień techniczny</button>
+        </div>
+        <span id="plan-dzis" class="drobny"></span>
+      </div>
+      <div class="pola">
+        <label class="pole">Serie<input type="number" id="pl-serie" min="1" max="30" step="1" inputmode="numeric"></label>
+        <label class="pole" id="pl-powt-pole">Powtórzeń w serii<input type="number" id="pl-powt" min="1" max="200" step="1" inputmode="numeric"></label>
+        <label class="pole" id="pl-czas-pole" hidden>Czas serii (s)<input type="number" id="pl-czas" min="5" max="600" step="5" inputmode="numeric"></label>
+        <label class="pole" id="pl-kg-pole" hidden>Ciężar (kg)<input type="number" id="pl-kg" min="1" max="100" step="0.5" inputmode="decimal"></label>
+      </div>
+      <fieldset class="plec">
+        <legend>Odpoczynek między seriami</legend>
+        <label class="pole-wyboru"><input type="radio" name="odp" value="oddech"> do uspokojenia oddechu — kolejną serię zaczynasz, kiedy chcesz</label>
+        <label class="pole-wyboru"><input type="radio" name="odp" value="minuta"> co pełną minutę (zaawansowane) — seria startuje sama, aż zatrzymasz trening</label>
+      </fieldset>
+      <label class="pole" id="interwal-pole" hidden>Nowa seria co (s)<input type="number" id="interwal" min="20" max="300" step="5" inputmode="numeric"></label>
+    </div>
+
+    <div id="grupa-tabata" hidden>
+      <div class="pola">
+        <label class="pole">Praca (s)<input type="number" id="tb-praca" min="5" max="120" step="5" inputmode="numeric"></label>
+        <label class="pole">Przerwa (s)<input type="number" id="tb-przerwa" min="5" max="120" step="5" inputmode="numeric"></label>
+        <label class="pole">Rundy<input type="number" id="tb-rundy" min="1" max="30" step="1" inputmode="numeric"></label>
+      </div>
+      <label class="pole">Ruch w&nbsp;tabacie<select id="tb-ruch"></select></label>
+    </div>
+
+    <label class="pole masa-pole">Twoja masa ciała (kg) — do szacunku kalorii<input type="number" id="masa" min="30" max="300" step="0.1" inputmode="decimal" placeholder="np. 80"></label>
+  </section>
+
+  <section class="ramka" aria-labelledby="przed-tytul">
+    <h2 id="przed-tytul">Przed startem</h2>
+    <p class="drobny bez-odstepu">Przypomnienie, nie blokada. Lista czyści się każdego dnia.</p>
+    <div id="lista-przed" class="lista-przed"></div>
+    <div class="akcje">
+      <button type="button" id="start" class="przycisk glowny duzy">Start</button>
+    </div>
+    <button type="button" id="boli" class="przycisk maly">Coś boli albo plecy są sztywne</button>
+    <div id="odpusc" class="podpowiedz" hidden>
+      <p>Odpuść dziś. Trening na bolących plecach częściej szkodzi, niż pomaga. Jeśli ból wraca albo nie mija, skonsultuj się z&nbsp;lekarzem lub fizjoterapeutą.</p>
+      <div class="akcje">
+        <button type="button" id="odpusc-bol" class="przycisk">Odpuszczam dziś (ból)</button>
+        <button type="button" id="odpusc-zmecz" class="przycisk">Odpuszczam dziś (zmęczenie)</button>
+      </div>
+      <p class="drobny bez-odstepu">Świadomie odpuszczony dzień nie przerywa serii dni.</p>
+    </div>
+    <p id="start-komunikat" class="komunikat" aria-live="polite"></p>
+    <p id="ekran" class="drobny"></p>
+  </section>
+
+  <section class="ramka ramka-biala" aria-labelledby="hist-tytul">
+    <h2 id="hist-tytul">Historia i&nbsp;statystyki</h2>
+    <div id="statystyki" class="statystyki"></div>
+    <ul id="historia" class="dz-wpisy historia" aria-label="Ostatnie treningi"></ul>
+    <p id="hist-pusto" class="drobny">Nie ma jeszcze zapisanych treningów.</p>
+  </section>
+
+  <section class="ramka" aria-labelledby="ust-tytul">
+    <h2 id="ust-tytul">Plan tygodnia i&nbsp;własne ćwiczenia</h2>
+    <details class="en-zrodla">
+      <summary>Plan tygodnia</summary>
+      <p class="drobny">Narzędzie ustawia rodzaj dnia według tego planu (możesz go zmienić przed startem). Dzień wolny w&nbsp;planie nie przerywa serii dni.</p>
+      <div id="tydzien" class="tydzien"></div>
+    </details>
+    <details class="en-zrodla">
+      <summary>Dodaj własne ćwiczenie</summary>
+      <div class="pola">
+        <label class="pole">Nazwa<input type="text" id="wl-nazwa" maxlength="40" autocomplete="off" placeholder="np. wykroki"></label>
+        <label class="pole">Seria liczona<select id="wl-rodzaj"><option value="powt">powtórzeniami</option><option value="czas">czasem</option></select></label>
+        <label class="pole">Intensywność<select id="wl-int"><option value="lekka">lekka</option><option value="umiarkowana" selected>umiarkowana</option><option value="intensywna">intensywna</option></select></label>
+      </div>
+      <label class="pole-wyboru"><input type="checkbox" id="wl-ciezar"> z&nbsp;ciężarem (liczy przerzucony ciężar)</label>
+      <div class="akcje">
+        <button type="button" id="wl-dodaj" class="przycisk">Dodaj ćwiczenie</button>
+        <button type="button" id="wl-usun" class="przycisk ostrozny" hidden>Usuń wybrane własne ćwiczenie</button>
+      </div>
+      <p id="wl-komunikat" class="komunikat" aria-live="polite"></p>
+    </details>
+    <details class="en-zrodla">
+      <summary>Skąd szacunek kalorii</summary>
+      <ul>
+        <li><b>Kalorie</b> = MET × masa ciała (kg) × czas pracy (godziny). MET to krotność wydatku energii w&nbsp;spoczynku, z&nbsp;tabel <i>2024 Adult Compendium of Physical Activities</i> (Herrmann i&nbsp;in., <i>Journal of Sport and Health Science</i>, 2024). Liczy się tylko czas serii; przy tabacie — cały blok rund.</li>
+        <li><b>Wartości:</b> swing z&nbsp;odważnikiem 9,8 (kod 02058) · pompki i&nbsp;przysiady bez obciążenia, wysoka intensywność 6,5 (02057) · deska 2,8 (02024) · tabata 11,0 (02214) · własne ćwiczenia: lekka 2,8 (02024), umiarkowana 3,8 (02022), intensywna 7,5 (02020).</li>
+        <li><b>Dokładność.</b> To przeciętne wartości dla dorosłych w&nbsp;wieku 19–59 lat; Twój wydatek zależy od tempa, techniki i&nbsp;kondycji. Traktuj wynik jako rząd wielkości.</li>
+        <li><b>W&nbsp;Jedzeniu</b> szacunek pojawia się obok zjedzonych kalorii tylko jako informacja — narzędzie niczego nie odejmuje. Szacunek dziennej energii (PAL) obejmuje już Twoją zwykłą aktywność.</li>
+      </ul>
+      <p class="drobny">Źródła: <a href="https://pacompendium.com/conditioning-exercise/">Compendium: Conditioning Exercise</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38242596/">Herrmann i&nbsp;in. 2024</a></p>
+    </details>
+  </section>
+
+  <section class="ramka" aria-labelledby="dane-tytul">
+    <h2 id="dane-tytul">Dane w tej przeglądarce</h2>
+    <p class="drobny bez-odstepu">Historia treningów, plan, własne ćwiczenia i&nbsp;masa ciała są zapisane tylko w&nbsp;tej przeglądarce. Nikt poza Tobą ich nie widzi; po wyczyszczeniu danych przeglądarki znikną.</p>
+    <button type="button" id="usun-wszystko" class="przycisk maly ostrozny">Usuń historię, plan, własne ćwiczenia i&nbsp;masę ciała</button>
+    <p id="usun-komunikat" class="komunikat" aria-live="polite"></p>
+  </section>
+
+  <footer class="stopka-narzedzia">Działa w&nbsp;Twojej przeglądarce: bez kont i&nbsp;ciasteczek, nic nie jest wysyłane. Narzędzie nie ocenia zdrowia i&nbsp;nie zastąpi trenera ani lekarza — przy bólu przerwij. Kod: <a href="https://github.com/adkacz/solutor-www/tree/main/narzedzia/nawyki">GitHub</a>.</footer>
+</main>
+
+<div id="trening" class="trening" role="dialog" aria-modal="true" aria-labelledby="tr-cw" hidden>
+  <div class="tr-gora">
+    <span id="tr-cw" class="tr-cw"></span>
+    <span id="tr-seria" class="tr-seria"></span>
+  </div>
+  <div id="tr-faza" class="tr-faza"></div>
+  <div id="tr-zegar" class="tr-zegar" role="timer" aria-live="off">0:00</div>
+  <p id="tr-podpowiedz" class="tr-podpowiedz"></p>
+  <div id="tr-powt" class="tr-powt" hidden>
+    <button type="button" id="tr-minus" class="tr-maly" aria-label="Jedno powtórzenie mniej">−</button>
+    <span><b id="tr-powt-liczba">20</b> powt. w&nbsp;tej serii</span>
+    <button type="button" id="tr-plus" class="tr-maly" aria-label="Jedno powtórzenie więcej">+</button>
+  </div>
+  <button type="button" id="tr-glowny" class="tr-glowny"></button>
+  <button type="button" id="tr-drugi" class="tr-drugi" hidden></button>
+  <p id="tr-wskazowka" class="tr-wskazowka" aria-live="polite"></p>
+  <div id="tr-liczniki" class="tr-liczniki"></div>
+  <button type="button" id="tr-koniec" class="tr-koniec"></button>
+</div>
+
+<script src="../nawyki.js?v=1"></script>
+<script src="ruch.js?v=1"></script>
+</body>
+</html>

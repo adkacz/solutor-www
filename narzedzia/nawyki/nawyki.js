@@ -1,4 +1,4 @@
-/* Asystent nawyków — wspólne dla obszarów (Jedzenie, Ruch, Duch).
+/* Teraz (dawniej Asystent nawyków; adres /narzedzia/nawyki/ bez zmian) — wspólne dla obszarów (Jedzenie, Ruch, Duch).
    Pamięta ostatnio otwarty obszar (localStorage: solutor.nawyki.v1); strona wejściowa /nawyki/ pokazuje koło
    z trzema obszarami i wyróżnia na nim ostatnio używany (bez przekierowania). */
 (function () {

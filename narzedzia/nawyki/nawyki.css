@@ -1,4 +1,4 @@
-/* Asystent nawyków — wspólne dla obszarów: pasek przełączania Jedzenie · Ruch · Duch, znak przy pasku, koło na stronie wejściowej. */
+/* Teraz (dawniej Asystent nawyków) — wspólne dla obszarów: pasek przełączania Jedzenie · Ruch · Duch, znak przy pasku, koło na stronie wejściowej. */
 .obszary { display: flex; gap: 6px; margin: 4px 0 14px; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; width: fit-content; max-width: 100%; }
 .obszary a { padding: 8px 18px; border-radius: 999px; font-weight: 700; color: var(--ink); text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
 .obszary a:hover { background: var(--bg); }
@@ -35,6 +35,9 @@
 .kolo-luk.ostatnio .kolo-napis { fill: var(--ok); }
 .kolo-luk:hover .kolo-kreska, .kolo-luk:focus-visible .kolo-kreska { stroke: var(--ember); }
 .kolo-luk:hover .kolo-napis, .kolo-luk:focus-visible .kolo-napis { fill: var(--ember); text-decoration: underline; }
+.ukryte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* nazwa dla czytników ekranu */
+.kolo-pytanie { margin: 22px 0 0; text-align: center; font-size: clamp(22px, 5vw, 28px); font-weight: 700; color: var(--ink); }
+.kolo-podpis { margin: 0 0 6px; text-align: center; font-size: 14px; color: var(--steel); letter-spacing: .02em; }
 .kolo-ostatnio { margin: 0 0 16px; text-align: center; font-size: 14px; color: var(--steel); }
 .kolo-ostatnio a { color: var(--ember); font-weight: 700; }
 

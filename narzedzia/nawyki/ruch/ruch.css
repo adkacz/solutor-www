@@ -1,4 +1,4 @@
-/* Asystent nawyków, Ruch. Ekran treningu: ciemny, wysoki kontrast, duże przyciski (spocona dłoń, telefon na podłodze). */
+/* Teraz, Ruch. Ekran treningu: ciemny, wysoki kontrast, duże przyciski (spocona dłoń, telefon na podłodze). */
 [hidden] { display: none !important; }
 .podpowiedz { margin: 12px 0; font-size: 14px; background: var(--ember-soft); border-left: 4px solid var(--ember); padding: 10px 12px; border-radius: 6px; }
 .podpowiedz p { margin: 0 0 8px; }

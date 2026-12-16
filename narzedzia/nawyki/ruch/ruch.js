@@ -1,4 +1,4 @@
-/* Asystent nawyków, Ruch — prowadzenie treningu seria po serii.
+/* Teraz (dawniej Asystent nawyków), Ruch — prowadzenie treningu seria po serii.
    Ćwiczenia na powtórzenia (kettlebell: swing, martwy ciąg, przysiad goblet, clean, military press, snatch, wiosłowanie,
    turkish get-up; pompki, przysiady), na czas (deska), tabata i własne.
    Odpoczynek: „do uspokojenia oddechu” (stoper w górę, kolejna seria na przycisk) albo „co pełną minutę”
@@ -580,7 +580,7 @@
   function zamknijTrening() {
     podsumowanie = null;
     $('trening').hidden = true; document.body.classList.remove('trening-trwa');
-    document.title = 'Ruch — Asystent nawyków — Solutor';
+    document.title = 'Ruch — Teraz — Solutor';
   }
 
   function licznikiHTML(l, kgOk, se) {

@@ -1,4 +1,4 @@
-/* Asystent nawyków, Duch. Ekran chwili: czarny, przygaszony tekst, bez zegara (pokazuje się po stuknięciu). */
+/* Teraz, Duch. Ekran chwili: czarny, przygaszony tekst, bez zegara (pokazuje się po stuknięciu). */
 [hidden] { display: none !important; }
 .podpowiedz { margin: 12px 0; font-size: 14px; background: var(--ember-soft); border-left: 4px solid var(--ember); padding: 10px 12px; border-radius: 6px; }
 .bez-odstepu { margin-top: 0; }

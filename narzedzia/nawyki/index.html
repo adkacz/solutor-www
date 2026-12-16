@@ -5,16 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
-<meta http-equiv="refresh" content="2; url=jedzenie/">
 <title>Asystent nawyków — Solutor</title>
+<meta name="description" content="Asystent nawyków: jedzenie, ruch i duch. Dziennik jedzenia z wartościami odżywczymi, prowadzenie treningu seria po serii i chwila wyciszenia — w przeglądarce, bez kont.">
 <link rel="stylesheet" href="../wspolne.css">
+<link rel="stylesheet" href="nawyki.css?v=2">
 </head>
 <body data-obszar="wejscie">
 <main class="karta">
   <nav class="okruszki" aria-label="Ścieżka"><a href="../../">Solutor.pl</a> › <a href="../">Narzędzia</a></nav>
   <h1>Asystent nawyków</h1>
-  <p><a href="jedzenie/">Jedzenie</a> · <a href="ruch/">Ruch</a></p>
+  <p class="podtytul">Jedzenie, ruch i&nbsp;duch — trzy części jednej całości.</p>
+
+  <nav class="kolo" aria-label="Obszary">
+    <svg class="kolo-svg" viewBox="-30 -6 260 208">
+      <rect class="kolo-kwadrat" x="50" y="62" width="100" height="100"/>
+      <a href="duch/" class="kolo-luk" data-obszar="duch">
+        <path class="kolo-cel" d="M 41 70 A 68 68 0 0 1 159 70"/>
+        <path class="kolo-kreska" d="M 41 70 A 68 68 0 0 1 159 70"/>
+        <text class="kolo-napis" x="100" y="16" text-anchor="middle">Duch</text>
+      </a>
+      <a href="ruch/" class="kolo-luk" data-obszar="ruch">
+        <path class="kolo-cel" d="M 165 82 A 68 68 0 0 1 106 172"/>
+        <path class="kolo-kreska" d="M 165 82 A 68 68 0 0 1 106 172"/>
+        <text class="kolo-napis" x="182" y="192" text-anchor="middle">Ruch</text>
+      </a>
+      <a href="jedzenie/" class="kolo-luk" data-obszar="jedzenie">
+        <path class="kolo-cel" d="M 94 172 A 68 68 0 0 1 35 82"/>
+        <path class="kolo-kreska" d="M 94 172 A 68 68 0 0 1 35 82"/>
+        <text class="kolo-napis" x="18" y="192" text-anchor="middle">Jedzenie</text>
+      </a>
+      <g class="kolo-postac" aria-hidden="true">
+        <circle cx="100" cy="78" r="10"/>
+        <line x1="100" y1="88" x2="100" y2="130"/>
+        <line class="ruch-rl" x1="52" y1="96" x2="100" y2="96"/>
+        <line class="ruch-rp" x1="100" y1="96" x2="148" y2="96"/>
+        <line class="ruch-nl" x1="96" y1="161" x2="100" y2="130"/>
+        <line class="ruch-np" x1="100" y1="130" x2="104" y2="161"/>
+      </g>
+    </svg>
+  </nav>
+  <p id="ostatnio" class="kolo-ostatnio" hidden></p>
+
+  <footer class="stopka-narzedzia">Działa w&nbsp;Twojej przeglądarce: bez kont i&nbsp;ciasteczek, nic nie jest wysyłane. Kod: <a href="https://github.com/adkacz/solutor-www/tree/main/narzedzia/nawyki">GitHub</a>.</footer>
 </main>
-<script src="nawyki.js?v=2"></script>
+<script src="nawyki.js?v=3"></script>
 </body>
 </html>

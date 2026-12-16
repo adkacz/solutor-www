@@ -49,3 +49,58 @@
 body[data-obszar="duch"] .znak-glowa,
 body[data-obszar="jedzenie"] .znak-tulow,
 body[data-obszar="ruch"] .znak-konczyny { stroke: var(--ok); stroke-width: 2.6; }
+
+/* ---------- „Dziś” obok koła (strona wejściowa) ---------- */
+body[data-obszar="wejscie"] .karta { max-width: 980px; }
+@media (min-width: 860px) {
+  .teraz-uklad { display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); gap: 36px; align-items: start; }
+  .teraz-kolo { position: sticky; top: 16px; }
+}
+.dzis [hidden] { display: none !important; }
+.dzis { margin: 8px 0 20px; }
+.dzis h2 { margin: 18px 0 12px; }
+.dz-data { font-size: 15px; font-weight: 400; color: var(--steel); }
+.dz-karta { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+.dz-wyrozniona { background: var(--ok-soft); border-color: #BFDCCB; }
+.dz-glowa { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; }
+.dz-glowa h3 { margin: 0; }
+.dz-link { background: none; border: 0; padding: 4px 2px; min-height: 32px; font: 400 14px var(--font-body); color: var(--steel);
+  text-decoration: underline; cursor: pointer; flex: none; }
+.dz-link:hover { color: var(--ember); }
+.dz-pytanie { margin: 0 0 10px; font-weight: 700; color: var(--ink); }
+.dz-etykieta { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--ok); }
+.dz-cukierek-tekst { margin: 0; font-size: 17px; color: var(--ink); overflow-wrap: anywhere; }
+.dz-wraca-co { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.dz-bez-gory { margin-top: 0; }
+.dz-podtytul { margin: 18px 0 4px; }
+.dzis .kategorie { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.dzis .kategorie button { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel);
+  font: 600 15px var(--font-body); color: var(--ink); cursor: pointer; min-height: 44px; }
+.dzis .kategorie button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.dzis .kategorie button:hover { border-color: var(--steel); }
+.dzis .dz-tematy { margin-top: 8px; }
+.dzis .dz-tematy button { padding: 5px 12px; min-height: 36px; font-size: 14px; font-weight: 400; }
+.dzis .dz-tematy .dz-wlasny { border-style: dashed; color: var(--steel); }
+.dz-nowy-temat { width: 160px !important; min-height: 36px !important; padding: 5px 10px !important; }
+.dzis textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel);
+  color: var(--ink); font: 400 16px var(--font-body); resize: vertical; }
+.dzis textarea:focus-visible { outline: 3px solid var(--ember); outline-offset: 2px; }
+.dzis .pole { margin-bottom: 10px; }
+.dz-waskie { max-width: 220px; }
+.dz-licznik { display: flex; align-items: center; gap: 16px; }
+.dz-licznik .przycisk { width: 52px; min-height: 48px; font-size: 22px; padding: 0; }
+.dz-licznik output { min-width: 2ch; text-align: center; font-size: 28px; font-weight: 700; color: var(--ink); }
+.dz-zwin { border-top: 1px solid var(--line); padding: 8px 0; }
+.dz-zwin > summary { cursor: pointer; font-weight: 700; color: var(--ink); min-height: 36px; padding: 6px 0; }
+.dz-zwin[open] > summary { margin-bottom: 8px; }
+.dz-zwin .akcje { margin-bottom: 10px; }
+.dz-lista { list-style: none; margin: 12px 0 0; padding: 0; }
+.dz-lista li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
+.dz-lista li > .dz-link { grid-column: 2; grid-row: 1 / span 4; align-self: start; }
+.dz-lista-tekst { grid-column: 1; color: var(--ink); overflow-wrap: anywhere; }
+.dz-lista-opis { grid-column: 1; font-size: 13px; color: var(--steel); overflow-wrap: anywhere; }
+.dz-lista .dz-pusto { display: block; font-size: 14px; color: var(--steel); }
+.dz-przerobiona .dz-lista-tekst, .dz-odpiete .dz-lista-tekst { color: var(--ok); font-weight: 600; }
+.dz-plik { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.dz-plik input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.kolo-luk.odpiety .kolo-kreska { stroke-dasharray: 1 20; stroke-width: 9; }   /* odpięty obszar: łuk z kropek — dzieje się bez aplikacji */

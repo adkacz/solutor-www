@@ -122,6 +122,9 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--ok); fle
   transition: background-color .15s;
 }
 .spis-ikona .akcent { color: var(--ember); stroke: currentColor; }
+/* Teraz na spisie: sama ikona i nazwa, bez opisu — kto jest gotowy, kliknie */
+.spis a.spis-teraz { align-items: center; }
+.spis a.spis-teraz strong { margin: 0; }
 /* Teraz (nawyki/): figura w kole i kwadracie — 2,5 pętli i zostaje w pozie „w kole” (bez ruchu przy „ogranicz ruch”) */
 .ikona-wit .wit-kwadrat { fill: var(--line); opacity: .7; animation: wit-kw 6s ease-in-out 2.5 forwards; }
 .ikona-wit line { transform-box: fill-box; }

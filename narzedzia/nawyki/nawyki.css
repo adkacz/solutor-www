@@ -1,5 +1,51 @@
-/* Asystent nawyków — wspólne dla obszarów: pasek przełączania Jedzenie · Ruch · Duch. */
+/* Teraz (dawniej Asystent nawyków) — wspólne dla obszarów: pasek przełączania Jedzenie · Ruch · Duch, znak przy pasku, koło na stronie wejściowej. */
 .obszary { display: flex; gap: 6px; margin: 4px 0 14px; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; width: fit-content; max-width: 100%; }
 .obszary a { padding: 8px 18px; border-radius: 999px; font-weight: 700; color: var(--ink); text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
 .obszary a:hover { background: var(--bg); }
 .obszary a[aria-current="page"] { background: var(--ink); color: #fff; }
+
+/* ---------- Koło na stronie wejściowej (inspiracja: człowiek witruwiański) ----------
+   Trzy łuki to obszary; za figurą cień kwadratu. Animacja 2,5 obrotu pętli (8 s): poza „w kwadracie”
+   (ręce poziomo, nogi razem) › poza „w kole” (ręce uniesione, nogi rozstawione) i na niej się zatrzymuje. */
+.kolo { display: flex; justify-content: center; margin: 8px 0 4px; }
+.kolo-svg { width: 100%; max-width: 420px; height: auto; overflow: visible; }
+.kolo-kwadrat { fill: var(--line); opacity: .55; animation: kolo-kwadrat 8s ease-in-out 2.5 forwards; }
+.kolo-postac { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+.kolo-postac line { transform-box: fill-box; }
+.ruch-rl { transform-origin: 100% 50%; animation: kolo-rl 8s ease-in-out 2.5 forwards; }
+.ruch-rp { transform-origin: 0 50%; animation: kolo-rp 8s ease-in-out 2.5 forwards; }
+.ruch-nl { transform-origin: 100% 0; animation: kolo-nl 8s ease-in-out 2.5 forwards; }
+.ruch-np { transform-origin: 0 0; animation: kolo-np 8s ease-in-out 2.5 forwards; }
+@keyframes kolo-kwadrat { 0%, 100% { opacity: .55; } 50% { opacity: .25; } }
+@keyframes kolo-rl { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(28deg); } }
+@keyframes kolo-rp { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-28deg); } }
+@keyframes kolo-nl { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(18deg); } }
+@keyframes kolo-np { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-18deg); } }
+@media (prefers-reduced-motion: reduce) {   /* bez ruchu: od razu poza końcowa */
+  .kolo-kwadrat, .ruch-rl, .ruch-rp, .ruch-nl, .ruch-np { animation: none; }
+  .kolo-kwadrat { opacity: .3; }
+  .ruch-rl { transform: rotate(28deg); } .ruch-rp { transform: rotate(-28deg); }
+  .ruch-nl { transform: rotate(18deg); } .ruch-np { transform: rotate(-18deg); }
+}
+.kolo-luk { cursor: pointer; outline: none; }
+.kolo-cel { fill: none; stroke: transparent; stroke-width: 44; pointer-events: stroke; }   /* większe pole do stuknięcia */
+.kolo-kreska { fill: none; stroke: #A9B8B5; stroke-width: 12; stroke-linecap: round; transition: stroke .15s; }
+.kolo-napis { font: 700 15px var(--font-body); fill: var(--ink); }
+.kolo-luk.ostatnio .kolo-kreska { stroke: var(--ok); }
+.kolo-luk.ostatnio .kolo-napis { fill: var(--ok); }
+.kolo-luk:hover .kolo-kreska, .kolo-luk:focus-visible .kolo-kreska { stroke: var(--ember); }
+.kolo-luk:hover .kolo-napis, .kolo-luk:focus-visible .kolo-napis { fill: var(--ember); text-decoration: underline; }
+.ukryte { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }   /* nazwa dla czytników ekranu */
+.kolo-pytanie { margin: 22px 0 0; text-align: center; font-size: clamp(22px, 5vw, 28px); font-weight: 700; color: var(--ink); }
+.kolo-podpis { margin: 0 0 6px; text-align: center; font-size: 14px; color: var(--steel); letter-spacing: .02em; }
+.kolo-ostatnio { margin: 0 0 16px; text-align: center; font-size: 14px; color: var(--steel); }
+.kolo-ostatnio a { color: var(--ember); font-weight: 700; }
+
+/* ---------- Mały znak przy pasku obszarów: aktywna część ciała ---------- */
+.obszary a.znak { padding: 4px 8px; }
+.znak svg { width: 32px; height: 32px; fill: none; stroke: var(--steel); stroke-width: 1.6; stroke-linecap: round; }
+.znak .znak-kolo { stroke: var(--line); }
+.obszary a.znak:hover { background: var(--bg); }
+body[data-obszar="duch"] .znak-glowa,
+body[data-obszar="jedzenie"] .znak-tulow,
+body[data-obszar="ruch"] .znak-konczyny { stroke: var(--ok); stroke-width: 2.6; }

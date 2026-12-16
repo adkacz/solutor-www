@@ -1,4 +1,4 @@
-/* Asystent nawyków, Jedzenie (dawniej Kuchenny asystent) — woda, sól i czas gotowania kasz, ryżu, soczewicy i makaronu, z minutnikiem dwuetapowym,
+/* Teraz (dawniej Asystent nawyków), Jedzenie (dawniej Kuchenny asystent) — woda, sól i czas gotowania kasz, ryżu, soczewicy i makaronu, z minutnikiem dwuetapowym,
    oraz dziennik: co i ile zjedzono, suma i paski do celów, które wpisał sam użytkownik.
    Wszystko w przeglądarce (localStorage, własne klucze):
      solutor.gotowanie.v1           ostatni wybór, waga, porcje, zakładka, stan minutnika,
@@ -819,7 +819,7 @@
     $('start').textContent = biegnie() ? 'Pauza' : (mt.ruszony && r > 0 ? 'Wznów' : 'Start');
     document.querySelector('.minutnik').classList.toggle('biegnie', biegnie());
     $('pomin').hidden = !(mt.etap === 'gotowanie' && p.odst > 0);
-    document.title = biegnie() ? mmss(r) + ' · Jedzenie' : 'Jedzenie — Asystent nawyków — Solutor';
+    document.title = biegnie() ? mmss(r) + ' · Jedzenie' : 'Jedzenie — Teraz — Solutor';
   }
 
   function tik() {

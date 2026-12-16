@@ -122,6 +122,24 @@ input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--ok); fle
   transition: background-color .15s;
 }
 .spis-ikona .akcent { color: var(--ember); stroke: currentColor; }
+/* Teraz (nawyki/): figura w kole i kwadracie — 2,5 pętli i zostaje w pozie „w kole” (bez ruchu przy „ogranicz ruch”) */
+.ikona-wit .wit-kwadrat { fill: var(--line); opacity: .7; animation: wit-kw 6s ease-in-out 2.5 forwards; }
+.ikona-wit line { transform-box: fill-box; }
+.ikona-wit .wit-rl { transform-origin: 100% 50%; animation: wit-rl 6s ease-in-out 2.5 forwards; }
+.ikona-wit .wit-rp { transform-origin: 0 50%; animation: wit-rp 6s ease-in-out 2.5 forwards; }
+.ikona-wit .wit-nl { transform-origin: 100% 0; animation: wit-nl 6s ease-in-out 2.5 forwards; }
+.ikona-wit .wit-np { transform-origin: 0 0; animation: wit-np 6s ease-in-out 2.5 forwards; }
+@keyframes wit-kw { 0%, 100% { opacity: .7; } 50% { opacity: .2; } }
+@keyframes wit-rl { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(28deg); } }
+@keyframes wit-rp { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-28deg); } }
+@keyframes wit-nl { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(20deg); } }
+@keyframes wit-np { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-20deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ikona-wit .wit-kwadrat, .ikona-wit line { animation: none; }
+  .ikona-wit .wit-kwadrat { opacity: .35; }
+  .ikona-wit .wit-rl { transform: rotate(28deg); } .ikona-wit .wit-rp { transform: rotate(-28deg); }
+  .ikona-wit .wit-nl { transform: rotate(20deg); } .ikona-wit .wit-np { transform: rotate(-20deg); }
+}
 .spis a:hover .spis-ikona { background: var(--panel); }
 .spis-sekcja { margin: 26px 0 10px; font-family: var(--font-mono); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--steel); }
 .podtytul + .spis-sekcja { margin-top: 18px; }

@@ -1,4 +1,4 @@
-/* Asystent nawyków, Duch — chwila wyciszenia: modlitwa głębi albo medytacja.
+/* Teraz (dawniej Asystent nawyków), Duch — chwila wyciszenia: modlitwa głębi albo medytacja.
    Użytkownik zapisuje własne, nazwane chwile (rodzaj, czas, dzwonki). W trakcie: czarny ekran bez zegara
    (stuknięcie pokazuje go na chwilę), dzwonek misy na początek (1 uderzenie) i koniec (3), przy medytacji
    opcjonalny cichy dzwonek co kilka minut, przy modlitwie głębi chwila przejścia po dzwonku końcowym.

@@ -1,4 +1,4 @@
-// Generator haseł ze słów — Solutor.
+// Generator haseł — Solutor.
 // Losowanie wyłącznie w przeglądarce (crypto.getRandomValues), nic nie jest wysyłane ani zapisywane.
 // Siła liczona przy założeniu, że atakujący zna listę słów i cały sposób losowania (zasada Kerckhoffsa).
 'use strict';

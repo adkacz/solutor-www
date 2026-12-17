@@ -8,12 +8,14 @@
 <title>Teraz — Solutor</title>
 <meta name="description" content="Teraz: jedzenie, ruch i duch — trzy części jednej całości. Dziennik jedzenia z wartościami odżywczymi, prowadzenie treningu seria po serii i chwila wyciszenia — w przeglądarce, bez kont.">
 <link rel="stylesheet" href="../wspolne.css">
-<link rel="stylesheet" href="nawyki.css?v=3">
+<link rel="stylesheet" href="nawyki.css?v=4">
 </head>
 <body data-obszar="wejscie">
 <main class="karta">
   <nav class="okruszki" aria-label="Ścieżka"><a href="../../">Solutor.pl</a> › <a href="../">Narzędzia</a></nav>
   <h1 class="ukryte">Teraz</h1>
+  <div class="teraz-uklad">
+  <div class="teraz-kolo">
   <p class="kolo-pytanie">Gdzie jesteś teraz?</p>
 
   <nav class="kolo" aria-label="Obszary">
@@ -46,9 +48,125 @@
   </nav>
   <p class="kolo-podpis">trzy części jednej całości</p>
   <p id="ostatnio" class="kolo-ostatnio" hidden></p>
+  </div>
+
+  <section class="dzis" aria-labelledby="dz-tytul">
+    <h2 id="dz-tytul">Dziś <span id="dz-data" class="dz-data"></span></h2>
+
+    <div id="dz-zacheta" class="dz-karta dz-wyrozniona" hidden>
+      <p class="dz-pytanie" id="dz-zacheta-pytanie"></p>
+      <div id="dz-zacheta-form"></div>
+      <button type="button" class="dz-link" id="dz-zacheta-nie">Nie teraz</button>
+    </div>
+
+    <div id="dz-cukierek" class="dz-karta dz-wyrozniona" hidden>
+      <p class="dz-etykieta">Z Twojego słoika</p>
+      <p class="dz-cukierek-tekst" id="dz-cukierek-tekst"></p>
+      <p class="drobny" id="dz-cukierek-opis"></p>
+    </div>
+
+    <div id="dz-wraca" class="dz-karta dz-wyrozniona" hidden>
+      <p class="dz-etykieta" id="dz-wraca-kiedy"></p>
+      <p id="dz-wraca-co" class="dz-wraca-co"></p>
+      <p id="dz-wraca-nast" class="drobny"></p>
+      <p class="dz-pytanie">Czy następnym razem już wiesz, co zrobić?</p>
+      <div class="akcje">
+        <button type="button" class="przycisk maly" id="dz-wraca-tak">Tak, przerobione</button>
+        <button type="button" class="przycisk maly" id="dz-wraca-nie">Jeszcze nie</button>
+      </div>
+    </div>
+
+    <div id="dz-regularnie" class="dz-karta dz-wyrozniona" hidden>
+      <p class="dz-pytanie" id="dz-regularnie-pytanie"></p>
+      <div class="akcje">
+        <button type="button" class="przycisk maly" id="dz-regularnie-tak">Tak, odepnij</button>
+        <button type="button" class="przycisk maly" id="dz-regularnie-nie">Jeszcze nie</button>
+      </div>
+    </div>
+
+    <div id="dz-sen" class="dz-karta" hidden>
+      <div class="dz-glowa"><h3>Jak minęła noc?</h3><button type="button" class="dz-link" data-odepnij="sen">Odepnij</button></div>
+      <div class="kategorie" role="group" aria-label="Jak minęła noc">
+        <button type="button" data-sen="zle" aria-pressed="false">źle</button>
+        <button type="button" data-sen="srednio" aria-pressed="false">tak sobie</button>
+        <button type="button" data-sen="dobrze" aria-pressed="false">dobrze</button>
+      </div>
+      <label class="pole dz-waskie">Godzin snu (nieobowiązkowe)<input type="text" id="dz-sen-godz" inputmode="decimal" maxlength="4" autocomplete="off"></label>
+      <p id="dz-sen-uwaga" class="drobny" hidden>Większość nocy z&nbsp;ostatnich dwóch tygodni była zła. Jeśli to trwa, warto porozmawiać z&nbsp;lekarzem.</p>
+    </div>
+
+    <div id="dz-kawa" class="dz-karta" hidden>
+      <div class="dz-glowa"><h3>Kawa</h3><button type="button" class="dz-link" data-odepnij="kawa">Odepnij</button></div>
+      <div class="dz-licznik">
+        <button type="button" class="przycisk maly" id="dz-kawa-minus" aria-label="O jedną kawę mniej">−</button>
+        <output id="dz-kawa-ile" aria-live="polite">0</output>
+        <button type="button" class="przycisk maly" id="dz-kawa-plus" aria-label="O jedną kawę więcej">+</button>
+      </div>
+    </div>
+
+    <div id="dz-sukces" class="dz-karta" hidden>
+      <div class="dz-glowa"><h3>Co dziś Ci się udało?</h3><button type="button" class="dz-link" data-odepnij="sukces">Odepnij</button></div>
+      <div id="dz-sukces-form"></div>
+      <p id="dz-sukces-zapisany" class="drobny" hidden></p>
+    </div>
+
+    <div id="dz-lekcja" class="dz-karta" hidden>
+      <div class="dz-glowa"><h3>Lekcja dnia</h3><button type="button" class="dz-link" data-odepnij="lekcja">Odepnij</button></div>
+      <p class="drobny dz-bez-gory">Sytuacja, w&nbsp;której czegoś zabrakło, żeby zrobić to dobrze. Wróci za tydzień.</p>
+      <label class="pole">Co się stało<textarea id="dz-l-co" rows="2" maxlength="500"></textarea></label>
+      <label class="pole">Czego zabrakło (wiedzy, umiejętności, spokoju…)<textarea id="dz-l-brak" rows="2" maxlength="500"></textarea></label>
+      <label class="pole">Co zrobię następnym razem<textarea id="dz-l-nast" rows="2" maxlength="500"></textarea></label>
+      <div class="akcje"><button type="button" class="przycisk glowny" id="dz-l-zapisz">Zapisz lekcję</button></div>
+      <p id="dz-lekcja-zapisana" class="drobny" hidden></p>
+    </div>
+
+    <p id="dz-cisza" class="drobny" hidden></p>
+
+    <details class="dz-zwin" id="dz-sloik">
+      <summary id="dz-sloik-tytul">Słoik sukcesów</summary>
+      <div class="akcje"><button type="button" class="przycisk" id="dz-wez">Weź cukierka</button></div>
+      <div id="dz-wylosowany" class="dz-karta dz-wyrozniona" hidden>
+        <p class="dz-cukierek-tekst" id="dz-wylosowany-tekst"></p>
+        <p class="drobny" id="dz-wylosowany-opis"></p>
+      </div>
+      <p id="dz-tematy-suma" class="drobny"></p>
+      <h3 class="dz-podtytul">Dodaj do słoika</h3>
+      <p class="drobny dz-bez-gory">Wszystko, z&nbsp;czego jesteś dumna albo dumny — dziś albo dawno temu.</p>
+      <div id="dz-sloik-form"></div>
+      <ul id="dz-sloik-lista" class="dz-lista"></ul>
+    </details>
+
+    <details class="dz-zwin" id="dz-lekcje">
+      <summary id="dz-lekcje-tytul">Lekcje</summary>
+      <ul id="dz-lekcje-lista" class="dz-lista"></ul>
+    </details>
+
+    <details class="dz-zwin" id="dz-odpinanie">
+      <summary id="dz-odpinanie-tytul">Odpinanie</summary>
+      <p class="drobny dz-bez-gory">Celem jest, żeby Teraz przestało być potrzebne — jak boczne kółka przy rowerze. Odpięte pytanie albo obszar
+        znaczy: dzieje się bez aplikacji. Każde można przypiąć z&nbsp;powrotem.</p>
+      <ul id="dz-odpiete-lista" class="dz-lista"></ul>
+      <p class="drobny">Gdy coś zapisujesz regularnie od około dwóch miesięcy, Teraz zapyta, czy to już dzieje się samo.
+        Skąd dwa miesiące: w&nbsp;badaniu Lally i&nbsp;in. nawyk stawał się automatyczny średnio po 66 dniach, u&nbsp;różnych osób od 18 do 254 dni —
+        dlatego Teraz pyta, a&nbsp;nie ogłasza (<a href="https://doi.org/10.1002/ejsp.674">European Journal of Social Psychology, 2010</a>).</p>
+    </details>
+
+    <details class="dz-zwin" id="dz-kopia">
+      <summary>Kopia w pliku</summary>
+      <p class="drobny dz-bez-gory">Sukcesy i&nbsp;lekcje są tylko w&nbsp;tej przeglądarce. Wyczyszczenie danych przeglądarki je usunie — zapisz kopię.</p>
+      <div class="akcje">
+        <button type="button" class="przycisk maly" id="dz-plik-zapisz">Zapisz kopię do pliku</button>
+        <label class="przycisk maly dz-plik">Wczytaj z pliku<input type="file" id="dz-plik-wczytaj" accept="application/json,.json"></label>
+        <button type="button" class="przycisk maly ostrozny" id="dz-usun-wszystko">Usuń zapiski Dziś</button>
+      </div>
+      <p id="dz-komunikat" class="komunikat" aria-live="polite"></p>
+    </details>
+  </section>
+  </div>
 
   <footer class="stopka-narzedzia">Działa w&nbsp;Twojej przeglądarce: bez kont i&nbsp;ciasteczek, nic nie jest wysyłane. Kod: <a href="https://github.com/adkacz/solutor-www/tree/main/narzedzia/nawyki">GitHub</a>.</footer>
 </main>
 <script src="nawyki.js?v=4"></script>
+<script src="dzis.js?v=1"></script>
 </body>
 </html>
